@@ -1,0 +1,64 @@
+===============================================
+MATESE WEBSITE - CPANEL DEPLOYMENT CHECKLIST
+===============================================
+
+FILES TO UPLOAD TO CPANEL (public_html):
+===============================================
+
+1. ROOT FILES (Upload to public_html/):
+   [ ] index.html
+   [ ] api.php
+   [ ] .htaccess
+   [ ] matese_data.json
+
+2. HTML PAGES (Upload to public_html/):
+   [ ] admin.html
+   [ ] akademik.html
+   [ ] it-stream.html
+   [ ] kompetisi.html
+   [ ] publication-form.html
+   [ ] publikasi.html
+   [ ] submission-form.html
+
+3. ASSETS (Upload to public_html/):
+   [ ] MATESE LOGO.jpeg
+
+4. UPLOADS FOLDER (Upload to public_html/):
+   [ ] uploads/ (entire folder with all images)
+   [ ] uploads/1769067904_1000113740.jpg
+   [ ] uploads/1769067958_Screenshot 2026-01-22 144507.png
+   [ ] uploads/1769069918_1768925861_Screenshot 2025-11-13 061615.png
+   [ ] uploads/1770613191_WhatsApp Image 2026-01-19 at 11.06.46 AM.jpeg
+
+===============================================
+DO NOT UPLOAD THESE FILES (Not needed for cPanel):
+===============================================
+   X server.js (Node.js - for local only)
+   X package.json (Node.js dependencies)
+   X package-lock.json
+   X coastal-mercury-486509-k8-c710955869a5.json
+   X node_modules/
+
+===============================================
+SET PERMISSIONS AFTER UPLOAD:
+===============================================
+   [ ] uploads/ folder → 755
+   [ ] matese_data.json → 644
+   [ ] All .html files → 644
+
+===============================================
+TESTING:
+===============================================
+   [ ] Visit: https://yourdomain.com/
+   [ ] Click "Login Admin"
+   [ ] Login with: admin / admin123
+   [ ] Test: Add new publication
+   [ ] Test: Upload gallery image
+
+===============================================
+DEFAULT ADMIN LOGIN:
+===============================================
+   Username: admin
+   Password: admin123
+
+===============================================

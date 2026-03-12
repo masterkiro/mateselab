@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>CATAChE</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="" name="keywords">
+  <meta content="" name="description">
+
+  <!-- Favicons -->
+  <link href="img/CATAChE-logo.png" rel="icon">
+  <!-- <link href="img/apple-touch-icon.png" rel="apple-touch-icon"> -->
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Raleway:300,400,500,700,800" rel="stylesheet">
+
+  <!-- Bootstrap CSS File -->
+  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Libraries CSS Files -->
+  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+  <link href="lib/animate/animate.min.css" rel="stylesheet">
+  <link href="lib/venobox/venobox.css" rel="stylesheet">
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+  <!-- Main Stylesheet File -->
+  <link href="css/style.css" rel="stylesheet">
+
+  <!-- Custom Eye-Catchy Styling -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f5f7fa;
+      min-height: 100vh;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    #main {
+      padding: 60px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-header h2 {
+      font-size: 42px;
+      font-weight: 700;
+      color: #0066cc;
+      margin-bottom: 15px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-header h2::after {
+      content: '';
+      display: block;
+      width: 100px;
+      height: 5px;
+      background: #ffa500;
+      margin: 15px auto 0;
+      border-radius: 3px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .contact-form {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 40px;
+      overflow: hidden;
+    }
+
+    .row {
+      gap: 30px;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .col-8, .col-4 {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .col-8 {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .col-4 {
+      flex: 0 0 280px;
+    }
+
+    .fs-3 {
+      color: #0066cc;
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-label {
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 13px;
+      text-transform: capitalize;
+      letter-spacing: 0.3px;
+    }
+
+    .form-control, .input-group {
+      margin-bottom: 20px;
+    }
+
+    .form-control {
+      border: 1px solid #d9d9d9;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background: #fafbfc;
+    }
+
+    .form-control::placeholder {
+      color: #999;
+    }
+
+    .form-control:focus {
+      border-color: #0066cc;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+      outline: none;
+    }
+
+    .input-group-text {
+      background: transparent;
+      color: #999;
+      border: 1px solid #d9d9d9;
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+      font-size: 16px;
+    }
+
+    .input-group .form-control {
+      border-radius: 0 6px 6px 0;
+      border-left: none;
+    }
+
+    .input-group .form-control:focus {
+      border-left: 1px solid #0066cc;
+    }
+
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23999' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 35px;
+    }
+
+    .col-4 h3 {
+      color: #0066cc;
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 25px;
+      text-transform: capitalize;
+    }
+
+    .col-4 .row {
+      gap: 0;
+    }
+
+    .col-lg-12 {
+      background: #f5f7fa;
+      padding: 20px;
+      border-radius: 8px;
+      border-left: 4px solid #ffa500;
+    }
+
+    .col-lg-12 b p {
+      color: #333;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .col-lg-12 i p {
+      color: #0066cc;
+      font-style: normal;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #e0e0e0;
+      font-size: 13px;
+    }
+
+    .g-recaptcha {
+      margin: 30px 0;
+      padding: 15px;
+      background: transparent;
+      border-radius: 6px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .button, .btn-success {
+      background: #0066cc;
+      border: none;
+      border-radius: 6px;
+      padding: 13px 35px;
+      font-size: 14px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: capitalize;
+      letter-spacing: 0.3px;
+      margin-top: 20px;
+      box-shadow: 0 2px 6px rgba(0, 102, 204, 0.2);
+    }
+
+    .button:hover, .btn-success:hover {
+      background: #0052a3;
+      box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+    }
+
+    .button:active, .btn-success:active {
+      transform: scale(0.98);
+    }
+
+    @media (max-width: 768px) {
+      .contact-form {
+        padding: 25px;
+      }
+
+      .row {
+        flex-direction: column;
+      }
+
+      .col-8, .col-4 {
+        max-width: 100% !important;
+      }
+
+      .section-header h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+
+  <!-- =======================================================
+    Theme Name: TheEvent
+    Theme URL: https://bootstrapmade.com/theevent-conference-event-bootstrap-template/
+    Author: BootstrapMade.com
+    License: https://bootstrapmade.com/license/
+  ======================================================= -->
+  <script src='https://www.google.com/recaptcha/api.js?hl=id'></script>
+</head>
+
+<body>
+
+  <main id="main" class="main-page">
+
+    <!--==========================
+      Speaker Details Section
+    ============================-->
+    <section id="speakers-details" class="wow fadeIn">
+      <div class="container">
+        <div class="section-header">
+          <h2>Submission Form</h2>
+          <!-- <p>Praesentium ut qui possimus sapiente nulla.</p> -->
+        </div>
+<form class="contact-form" id="submissionForm" enctype="multipart/form-data">
+        <div class="row">
+            <div class="col-8">
+                <b><p class="fs-3 mb-4">Submission Detail</p></b>
+                <input type="hidden" name="func" value="add_registration">
+                <label for="basic-name" class="form-label">First Name*</label>
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1"><i class="fa fa-user"></i></span>
+                    <input type="text" class="form-control" name="first_name" placeholder="First Name" id="basic-name" aria-describedby="basic-addon1" required>
+                </div>
+                <label for="basic-name" class="form-label">Last Name</label>
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon1"><i class="fa fa-user"></i></span>
+                    <input type="text" class="form-control" name="last_name" placeholder="Last Name" value="" id="basic-name" aria-describedby="basic-addon1">
+                </div>
+                <label for="basic-emai" class="form-label">Email*</label>
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon2"><i class="fa fa-envelope-o"></i></span>
+                    <input type="text" class="form-control" name="email" placeholder="Your Email" id="basic-emai" aria-describedby="basic-addon2" required>
+                </div>
+                <label for="basic-phone" class="form-label">Whatsapp Number*</label>
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon3"><i class="fa fa-phone"></i></span>
+                    <input type="text" class="form-control" name="phone" placeholder="62XXXXXXXXXXXXX Indicate Your Country" id="basic-phone" aria-describedby="basic-addon3" required>
+                </div>
+                <label for="basic-office" class="form-label">Institution*</label>
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon4"><i class="fa fa-building"></i></span>
+                    <input type="text" class="form-control" name="institution" placeholder="Institution" id="basic-office" aria-describedby="basic-addon4" required>
+                </div>
+                <label for="basic-participant" class="form-label">Participant Type*</label>
+                <div class="input-group mb-3">
+                    <select name="participant" class="form-control">
+                        <option value="" data-member="">Please Select Option</option>
+                        <option value="Presenter">Presenter</option>
+                        <option value="Non Presenter">Non Presenter</option>
+                    </select>
+                </div>
+                <label for="basic-nationality" class="form-label">Participant Nationality*</label>
+                <div class="input-group mb-3">
+                    <select name="nationality" class="form-control">
+                        <option value="" data-member="">Please Select Nationality</option>
+                        <option value="Indonesian">Indonesian</option>
+                        <option value="Non Indonesian">Non Indonesian</option>
+                    </select>
+                </div>
+                <label for="basic-country" class="form-label">Country*</label>
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon5"><i class="fa fa-flag"></i></span>
+                    <input type="text" class="form-control" name="country" placeholder="Country" id="basic-country" aria-describedby="basic-addon5" value="" required>
+                </div>
+                <label for="basic-subtopic" class="form-label">Sub-Topic*</label>
+                <div class="input-group mb-3">
+                    <select name="sub_topic" class="form-control">
+                        <option value="" data-member="">Please Select Option</option>
+                        <option value="Advanced and New Materials">Advanced and New Materials</option>
+                        <option value="Biotechnology and Bioprocess Engineering">Biotechnology and Bioprocess Engineering</option>
+                        <option value="Environmental Science and Technology">Environmental Science and Technology</option>
+                        <option value="Renewable and Energy Conversion">Renewable and Energy Conversion</option>
+                        <option value="Thermodynamics and Separation Process">Thermodynamics and Separation Process</option>
+                        <option value="Chemical Reaction Engineering and Catalysis">Chemical Reaction Engineering and Catalysis</option>
+                        <option value="Food and Pharmaceutical Technology">Food and Pharmaceutical Technology</option>
+                        <option value="Chemical Industrial Safety and Management">Chemical Industrial Safety and Management</option>
+                        <option value="Process Systems Engineering">Process Systems Engineering</option>
+                        <option value="Chemical Engineering Education ">Chemical Engineering Education </option>
+                    </select>
+                </div>
+                <label for="basic-presence" class="form-label">Presence*</label>
+                <div class="input-group mb-3">
+                    <select name="presence" class="form-control">
+                        <option value="" data-member="">Please Select Option</option>
+                        <option value="Online">Online</option>
+                        <option value="Offline">Offline</option>
+                    </select>
+                </div>
+                <label for="basic-upload" class="form-label">Payment Proof (JPG, JPEG, PNG, PDF)*</label>
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon8"><i class="fa fa-upload"></i></span>
+                    <input type="file" name="payment" class="form-control" id="basic-upload" accept=".jpg,.jpeg,.png,.pdf" required>
+                </div>
+                <label for="basic-upload" class="form-label">Abstract (PDF, DOC, DOCX)*</label><br>
+				<span>Note: For non Presenter participants, upload your transfer proof in this slot</span>
+                <div class="input-group mb-3">
+                    <span class="input-group-text" id="basic-addon8"><i class="fa fa-upload"></i></span>
+                    <input type="file" name="abstract" class="form-control" placeholder="Upload Abstract" id="basic-upload" aria-describedby="basic-addon8" required>
+                </div>
+                <label for="basic-cost" class="form-label">How do you get information about this event?*</label>
+                <div class="input-group mb-3">
+                    <select name="information_source" class="form-control">
+                        <option value="" data-member="">Please Select Option</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Marketing Email">Marketing Email</option>
+                        <option value="University Website">University Website</option>
+                    </select>
+                </div>
+                <div class="g-recaptcha" data-sitekey="6LcK4H4pAAAAANvmlXzeKsQAdWizZzUacBJ1D3Gm" id="verifikasi"></div>
+                <button type="submit" class="button btn btn-success">Submit</button>
+            </div>
+            <div class="col-4">
+              <h3>Payment</h3>
+              <div class="row">
+                <div class="col-lg-12 mt-4">
+                  <b><p class="fs-2 mb-1">Participant</p></b>
+                  <b><p class="fs-2 mb-1">Bank: Mandiri</p></b>
+                  <b><p class="fs-2 mb-1">Account Number : 1080027937516</p></b>
+                  <b><p class="fs-2 mb-1">Account Name: Revasha Fitricia</p></b>
+                  <i><p class="fs-2 mb-1">Transfer News: CATAChE_Name of Presenter</p></i>
+                </div>
+              </div>
+                
+            </div>
+        </div>
+      </form>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- JavaScript Libraries -->
+  <script src="lib/jquery/jquery.min.js"></script>
+  <script src="lib/jquery/jquery-migrate.min.js"></script>
+  <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="lib/easing/easing.min.js"></script>
+  <script src="lib/superfish/hoverIntent.js"></script>
+  <script src="lib/superfish/superfish.min.js"></script>
+  <script src="lib/wow/wow.min.js"></script>
+  <script src="lib/venobox/venobox.min.js"></script>
+  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+  <!-- Contact Form JavaScript File -->
+  <script src="contactform/contactform.js"></script>
+
+  <!-- Template Main Javascript File -->
+  <script src="js/main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"d7da89452fea4bb28a2893afc7db16f6","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+
+<!-- Form Submission JavaScript -->
+<script>
+document.getElementById('submissionForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const submitBtn = document.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Submitting...';
+    submitBtn.disabled = true;
+    
+    try {
+        const formData = new FormData(this);
+        
+        const response = await fetch('api.php?action=submit_registration', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+            alert('Submission Successful! Thank you for submitting.');
+            this.reset();
+        } else {
+            alert('Submission Failed: ' + (result.message || 'Please try again.'));
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Network error. Please try again.');
+    }
+    
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+});
+</script>
+</body>
+
+</html>

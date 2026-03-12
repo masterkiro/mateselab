@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divisi Akademik - MATESE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        lab: { 50:'#f0f9ff', 100:'#e0f2fe', 500:'#0ea5e9', 600:'#0284c7', 800:'#075985', 900:'#0c4a6e' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <nav class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="./" class="flex items-center gap-2 text-gray-600 hover:text-lab-600 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Home
+                </a>
+                <h1 class="font-bold text-xl text-gray-900">Divisi <span class="text-lab-600">Akademik</span></h1>
+                <div class="w-20"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        <!-- Hero Banner -->
+        <div class="bg-lab-600 text-white py-16">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-6 backdrop-blur-sm">
+                    <i class="fa-solid fa-graduation-cap text-3xl"></i>
+                </div>
+                <h1 class="text-4xl font-bold mb-4">Divisi Akademik</h1>
+                <p class="text-lab-100 text-lg">Divisi Akademik bertanggung jawab atas pengelolaan kegiatan akademik, publikasi ilmiah, dan pengembangan pengetahuan.</p>
+            </div>
+        </div>
+
+        <!-- CATAChE Section -->
+        <section id="catche-section" class="max-w-4xl mx-auto px-4 py-16">
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 md:p-12 text-center">
+                <!-- CATAChE Logo -->
+                <div class="mb-8">
+                    <img src="CATAChE-LOGO.jpeg?v=2" alt="CATAChE Logo" class="w-32 h-32 mx-auto rounded-2xl object-contain mb-4 shadow-md">
+                    <p class="text-sm font-bold text-gray-500">CATAChE</p>
+                </div>
+                
+                <div class="flex gap-4 justify-center mt-6 flex-wrap">
+                    <a href="publication-form.html" class="inline-block bg-lab-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-lab-700 transition">
+                        <i class="fa-solid fa-file-lines mr-2"></i> Full Paper Submission
+                    </a>
+                    <a href="submission-form.html" class="inline-block bg-purple-600 text-white font-bold py-3 px-8 rounded-lg shadow-md hover:bg-purple-700 transition">
+                        <i class="fa-solid fa-file-contract mr-2"></i> Abstract Submission
+                    </a>
+                </div>
+
+                <!-- Keynote Speaker Section -->
+                <div class="mt-12 pt-8 border-t border-gray-100">
+                    <h3 class="text-lg font-bold text-gray-900 mb-6">Keynote Speaker</h3>
+                    <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                        <!-- Speaker 1 (Left) -->
+                        <div class="text-center">
+                            <div class="mb-4">
+                                <div class="w-40 h-40 mx-auto bg-gray-100 rounded-full flex items-center justify-center border-2 border-dashed border-gray-300 overflow-hidden">
+                                    <div class="text-center">
+                                        <i class="fa-solid fa-user text-4xl text-gray-400 mb-2"></i>
+                                        <p class="text-xs text-gray-400">Photo</p>
+                                    </div>
+                                </div>
+                                <!-- Replace above div with speaker photo: -->
+                                <!-- <img src="Taqi.png" alt="Speaker 1" class="w-40 h-40 mx-auto rounded-full object-cover shadow-md"> -->
+                            </div>
+                            <div class="space-y-2">
+                                <h4 class="text-xl font-bold text-gray-900">Dr. Muhammad Al Muttaqii, M.T.</h4>
+                                <p class="text-sm text-gray-600">Kepala Pusat Riset Katalisis pada Organisasi Riset Nanoteknologi dan Material</p>
+                                <p class="text-sm text-gray-500">Badan Riset dan Inovasi Nasional (BRIN)</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Speaker 2 (Right) -->
+                        <div class="text-center">
+                            <div class="mb-4">
+                                <div class="w-40 h-40 mx-auto bg-gray-100 rounded-full flex items-center justify-center border-2 border-dashed border-gray-300 overflow-hidden">
+                                    <div class="text-center">
+                                        <i class="fa-solid fa-user text-4xl text-gray-400 mb-2"></i>
+                                        <p class="text-xs text-gray-400">Photo</p>
+                                    </div>
+                                </div>
+                                <!-- Replace above div with speaker photo: -->
+                                <!-- <img src="speaker2-photo.jpg" alt="Speaker 2" class="w-40 h-40 mx-auto rounded-full object-cover shadow-md"> -->
+                            </div>
+                            <div class="space-y-2">
+                                <h4 class="text-xl font-bold text-gray-900">[Speaker 2 Name]</h4>
+<p class="text-sm text-gray-600">[Title/Position]</p>
+                                <p class="text-sm text-gray-500">[Institution]</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-8 text-center text-sm mt-12">
+        &copy; 2025 MATESE Laboratory. All rights reserved.
+    </footer>
+
+    <div id="toast" class="fixed bottom-5 right-5 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <div class="bg-gray-900 text-white px-6 py-3 rounded-lg shadow-2xl flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-green-400"></i>
+            <span id="toast-message">Berhasil</span>
+        </div>
+    </div>
+
+
+</body>
+</html>

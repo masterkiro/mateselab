@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "coastal-mercury-486509-k8",
+  "private_key_id": "c710955869a576a961a8bef78b334b53c2074b72",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDS1ZirEr0gniN2\nODtkLQJp7J6EHtgFPOct1tn9ZDP05Y0+9t2z7TlSjqp6YgokrxEi1RSQcTFaVPiR\nezDfc7H2Jg0aKtP9IUtB/GjCe+LWNMrPMujq68fZ94K+IE1u1BXiwxVpasHt0Lom\n7TBo2bwWfIvuwiaTQCCG2pXxF6nkclVvV2ifk0X7yFK+uQ2CCL4gy6Pq2+sWMtIX\nUvoLMQ6iEizT2AKdjU16RqMjC1yWcOSmXi10EWzYOeN0p+Uv/aE6qVNRGsD7FGpZ\ntekFNMRtHMXQNSH7j3aBFNkvCNJVwrWKz8CEXrQo7/axt3iuDL6xt/qrQA5aaSpF\nvqdu9fI1AgMBAAECggEAZswCXhcK4+Z2/+M3Agb4EFFwkJbBWPxy82S4cNX0h0mN\nbs/LFTlrI5ewA2/d5jj9r/AY0LyABb08XSKll62/bXbsGIAdUGR1Xz0Ejx78YNjo\nsdHuwuwnS11k//KcDpeV/DSGMhn9aEjHGse3PMg87vHXAJjlWhKASYA2b5DMIzfB\nZHZSFz/Xswtr/ppxNuc9B8YQKDi2D1AvweUe1LUCeIkewJZ2fv2BlV9caw8dCXl9\n/Y+lSxZicMTDfE+tBE1BCkNv7yn+QONlmz3IeCh1wvy81c8ReWXJThmVhWTqI0Wj\n7G7H3GSoe/0KpARV8MhzSRS13ejW8uFizufGv+eTGQKBgQDql59O67A55sVN+R3z\ncFZooMpfOxL9bOs5v5x9C/D5P54WNSU0DzAtm0WX8YEq4jC5IWFQuEFaPUvuyzet\nVdWncq7jV99QUhmR2TUTvKiDeJ31oW4ELe86XEmiq7YVDcYotMMr49430n21VP6Q\nd+fYrjmXrFabR7xvFVhBlwI7uwKBgQDmEvVmbKYm7fh/y+pabEFS9dRfUI2TqOCK\n2b+t/zQa2iH99nqa+3sI72NYwfWMNqhrjhuWay/9hpIT3bptHOfrv7ThPE4gqoE+\nMe5iivzpjcih++Ow9HzZtxO0RRoui+jxw77FNyVzqf6EEtkpapGAhwr3F3g1NdOb\nB0vVm1WSzwKBgDRSdvSqOpbfcpgufNCj+JHDcv+EdHrThS9PHj8Bn9BnsQGw/sg6\nrvstC3uVIMMIyecwm7zeK61NyJbM+nENmOaM/Ja2LZeDiDJwaJcrV8Zi65AyXhBO\nknHIzZ+bfrP5a33+ux0Z6KE4sFL2TwS3yZ0ZVr0Ocg6WFGAOOa3/WT8rAoGBAMLS\n+wsopeoBSZSuUF0Rnp9pm9S6maiYMMxjZ3Unzi+O14n+1gO3QJBoZnAajpuVDTlG\ntQXC7nh5I+m+sMcE2z8+rySrtFzlBVxtW7gGifQcI/FHI6AM6ExUQ1M70NfpkfBo\nGXtXH1e6c9PTQiFYJK35rMdgEGK+mdmFbCoNx4DxAoGABRwN4XJJHnrHGwCKCaP4\nGtMxFazonMUpcDe6O/KpfaIt27lYmUJJAnzkCjdeWmjtBbq9X3JDsPn80oZmycYJ\ni1jcqv20imRsjKwUP8wx/PlWR9bWcvgv32vVE4MIVE9MUCxsMle7LQqZXdX6J8+K\nK6WzY6sx/jxpssTXPcmgbbU=\n-----END PRIVATE KEY-----\n",
+  "client_email": "matese-lab@coastal-mercury-486509-k8.iam.gserviceaccount.com",
+  "client_id": "112946416848144700661",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/matese-lab%40coastal-mercury-486509-k8.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

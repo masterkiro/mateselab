@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATESE - Material Technology and Separation Laboratory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        lab: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <nav class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('public'); window.scrollTo(0,0)">
+                    <img src="MATESE LOGO.jpeg" alt="MATESE Logo" class="w-10 h-10 rounded-full object-cover shadow-lg" onerror="this.src='https://placehold.co/40x40?text=Logo'">
+                    <div>
+                        <h1 class="text-x0,9 font-bold text-gray-900 leading-none">MATERIAL TECHNOLOGY AND SEPARATION LABORATORY </span></h1>
+                        <p class="mt-1 text-[10px] text-gray-600 font-medium uppercase tracking-wider">UPN "Veteran" Yogyakarta</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <button onclick="scrollToSection('profile-section')" class="text-sm font-medium text-gray-600 hover:text-theme-600 transition">Profile</button>
+                    <button onclick="scrollToSection('gallery-section')" class="text-sm font-medium text-gray-600 hover:text-theme-600 transition">Gallery</button>
+                    <div class="relative group">
+                        <button class="text-sm font-medium text-gray-600 hover:text-theme-600 transition flex items-center gap-1">
+                            Publications <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-2">
+                                <a href="https://scopus.com/authid/detail.uri?authorId=57188879331" target="_blank" rel="noopener noreferrer" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-lab-600 transition">
+                                    <i class="fa-solid fa-external-link-alt mr-2"></i>Scopus
+                                </a>
+                                <a href="https://orcid.org/0000-0003-4776-3526" target="_blank" rel="noopener noreferrer" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-lab-600 transition">
+                                    <i class="fa-solid fa-external-link-alt mr-2"></i>ORCiD
+                                </a>
+                                <a href="https://publons.com/researcher/I-4202-2016" target="_blank" rel="noopener noreferrer" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-lab-600 transition">
+                                    <i class="fa-solid fa-external-link-alt mr-2"></i>Publons
+                                </a>
+                                <a href="https://scholar.google.co.id/citations?user=S1jKVukAAAAJ&hl" target="_blank" rel="noopener noreferrer" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-lab-600 transition">
+                                    <i class="fa-solid fa-external-link-alt mr-2"></i>Google Scholar
+                                </a>
+                                <a href="https://sinta.kemdikbud.go.id/authors/profile/6759980" target="_blank" rel="noopener noreferrer" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-lab-600 transition">
+                                    <i class="fa-solid fa-external-link-alt mr-2"></i>SINTA
+                                </a>
+                                <a href="https://researchgate.net/profile/Heri-Kusuma" target="_blank" rel="noopener noreferrer" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-lab-600 transition">
+                                    <i class="fa-solid fa-external-link-alt mr-2"></i>ResearchGate
+                                </a>
+                                <div class="border-t border-gray-100 my-1"></div>
+                                <button onclick="scrollToSection('publication-section')" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-lab-600 transition">
+                                    <i class="fa-solid fa-book mr-2"></i>View Publications
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="h-4 w-px bg-gray-300"></div>
+                    <button id="nav-auth-btn" onclick="checkAuthAction()" class="px-4 py-2 text-sm font-medium bg-gray-100 text-gray-900 rounded-lg hover:bg-gray-200 transition group">
+                        <i class="fa-solid fa-lock mr-2 text-gray-400 group-hover:text-gray-600"></i><span id="auth-btn-text">Admin</span>
+                    </button>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" aria-label="Toggle mobile menu" class="text-gray-600 hover:text-lab-600">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-4 space-y-2">
+                <button onclick="scrollToSection('profile-section'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-md">Profile</button>
+                <button onclick="scrollToSection('gallery-section'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-md">Gallery</button>
+                <button onclick="scrollToSection('publication-section'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:bg-gray-50 rounded-md">Publications</button>
+                <button onclick="checkAuthAction(); toggleMobileMenu()" class="block w-full text-left px-3 py-2 text-base font-medium text-gray-600 bg-gray-50 rounded-md" id="mobile-auth-text">Admin</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        
+        <div id="public-view" class="space-y-16 pb-16">
+            
+            <div class="relative bg-gradient-to-br from-lab-900 via-lab-800 to-lab-600 text-white overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 relative z-10 flex flex-col md:flex-row items-center gap-12">
+                    <div class="w-full md:w-1/2 text-center md:text-left">
+                        </span>
+                        <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                            Innovation in Research & <br/>Material Technology
+                        </h1>
+                        <p class="text-lab-100 text-lg md:text-xl mb-8 leading-relaxed max-w-lg mx-auto md:mx-0">
+                            A hub for self-development, knowledge, and skills for students of UPN "Veteran" Yogyakarta.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                            <button onclick="scrollToSection('publication-section')" class="px-8 py-3 bg-white text-lab-800 rounded-full font-bold shadow-lg hover:shadow-xl hover:bg-gray-100 transition transform hover:-translate-y-1">
+                                View Research
+                            </button>
+                            <button onclick="scrollToSection('profile-section')" class="px-8 py-3 bg-transparent border border-white/30 text-white rounded-full font-semibold hover:bg-white/10 transition">
+                                Learn Profile
+                            </button>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 flex justify-center md:justify-end">
+                         <div class="relative w-full max-w-md aspect-circle rounded-full bg-white/10 backdrop-blur-sm border border-white/20 p-4 shadow-2xl transform rotate-3 hover:rotate-0 transition duration-500">
+                            <img src="MATESE LOGO.jpeg" alt="Laboratory Activity" class="w-full h-full object-cover rounded-full" onerror="this.src='https://placehold.co/400x400?text=Logo+Missing'">
+                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <section id="profile-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-lab-600 font-bold tracking-wide uppercase text-sm mb-2">About Us</h2>
+                        <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Building Superior and Impactful Human Resources</h3>
+                        <p class="text-gray-600 text-lg leading-relaxed mb-6 text-align-left">
+                            MATESE (Material Technology and Separation) Laboratory is a student organization that serves as a hub for self-development, knowledge, and skills.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="bg-white border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition">
+                                <h4 class="font-bold text-lab-800 flex items-center gap-2 mb-2">
+                                    <i class="fa-solid fa-eye text-lab-500"></i> Our Vision
+                                </h4>
+                                <p class="text-gray-600 text-sm">
+                                    To produce students who are ethical, excellent, professional, and independent, making an impact on all humanity.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <a href="publikasi" class="block bg-white p-6 rounded-2xl shadow-lg border-t-4 border-lab-500 transform translate-y-8 hover:shadow-xl hover:-translate-y-6 transition duration-300 cursor-pointer text-center group">
+                            <i class="fa-solid fa-bullhorn text-3xl text-lab-500 mb-4 group-hover:scale-110 transition"></i>
+                            <h4 class="font-bold text-gray-900">Publications</h4>
+                        </a>
+                        <a href="akademik" class="block bg-white p-6 rounded-2xl shadow-lg border-t-4 border-purple-500 hover:shadow-xl hover:-translate-y-2 transition duration-300 cursor-pointer text-center group">
+                            <i class="fa-solid fa-graduation-cap text-3xl text-purple-500 mb-4 group-hover:scale-110 transition"></i>
+                            <h4 class="font-bold text-gray-900">Academic</h4>
+                        </a>
+                        <a href="kompetisi" class="block bg-white p-6 rounded-2xl shadow-lg border-t-4 border-amber-500 transform translate-y-8 hover:shadow-xl hover:-translate-y-6 transition duration-300 cursor-pointer text-center group">
+                            <i class="fa-solid fa-trophy text-3xl text-amber-500 mb-4 group-hover:scale-110 transition"></i>
+                            <h4 class="font-bold text-gray-900">Competitions</h4>
+                        </a>
+                        <a href="it-stream" class="block bg-white p-6 rounded-2xl shadow-lg border-t-4 border-green-500 hover:shadow-xl hover:-translate-y-2 transition duration-300 cursor-pointer text-center group">
+                            <i class="fa-solid fa-laptop-code text-3xl text-green-500 mb-4 group-hover:scale-110 transition"></i>
+                            <h4 class="font-bold text-gray-900">IT & Stream</h4>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="gallery-section" class="bg-gray-100 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-bold text-gray-900">Activity Gallery</h2>
+                        <p class="text-gray-500 mt-2">Documentation of research activities, seminars, and team bonding of MATESE.</p>
+                    </div>
+
+                    <div id="gallery-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        </div>
+                </div>
+            </section>
+
+            <section id="publication-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900">Recent Publication</h3>
+                        <p class="text-gray-500">List of published research.</p>
+                    </div>
+                    <div class="relative w-full md:w-auto">
+                        <i class="fa-solid fa-search absolute left-3 top-3 text-gray-400"></i>
+                        <input type="text" id="public-search" placeholder="Find Title..." class="pl-10 pr-4 py-2 border border-gray-200 rounded-xl focus:ring-2 focus:ring-lab-500 outline-none w-full md:w-64 transition shadow-sm" onkeyup="renderPublicPublications()">
+                    </div>
+                </div>
+                <div id="public-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    </div>
+            </section>
+
+            <section id="submission-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-16">
+                <div class="bg-gradient-to-r from-lab-900 to-lab-700 rounded-3xl p-8 md:p-12 text-white shadow-2xl text-center">
+                    <h2 class="text-3xl font-bold mb-4">Do you want to publish here?</h2>
+                    <p class="text-lab-100 mb-6">Please contact admin or sent by email.</p>
+                    <a href="mailto:matese.lab@upnyk.ac.id" class="px-6 py-3 bg-white text-lab-800 font-bold rounded-lg shadow-lg hover:bg-gray-100 transition">
+                        <i class="fa-regular fa-envelope mr-2"></i> Sent email
+                    </a>
+                </div>
+            </section>
+
+            <section id="find-us-section" class="bg-gray-100 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-10">
+                        <h2 class="text-3xl font-bold text-gray-900">Find Us</h2>
+                        <p class="text-gray-500 mt-2">Follow us on social media for latest updates</p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-6">
+                        <a href="https://www.youtube.com/@engineeringchemistry123" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-8 py-4 bg-white rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-1 group">
+                            <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center text-white group-hover:scale-110 transition">
+                                <i class="fa-brands fa-youtube text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">YouTube</h4>
+                                <p class="text-sm text-gray-500">@engineeringchemistry123</p>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/matese.lab?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-8 py-4 bg-white rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-1 group">
+                            <div class="w-12 h-12 bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 rounded-full flex items-center justify-center text-white group-hover:scale-110 transition">
+                                <i class="fa-brands fa-instagram text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Instagram</h4>
+                                <p class="text-sm text-gray-500">@matese.lab</p>
+                            </div>
+                        </a>
+                             <a href="https://www.linkedin.com/company/laboratorium-teknologi-material-dan-pemisahan-upnvy" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-8 py-4 bg-white rounded-xl shadow-md hover:shadow-lg transition transform hover:-translate-y-1 group">
+                            <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white group-hover:scale-110 transition">
+                                <i class="fa-brands fa-linkedin text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Linkedin</h4>
+                                <p class="text-sm text-gray-500">Laboratorium Teknologi Material dan Pemisahan UPNVY</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div id="admin-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <div class="mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Admin Panel</h2>
+                    <p class="text-gray-500 text-sm">Manage website content: Publications & Gallery.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex bg-gray-100 p-1 rounded-lg">
+                        <button onclick="switchAdminTab('publications')" id="tab-btn-pub" class="px-6 py-2 rounded-md text-sm font-bold shadow-sm bg-white text-lab-700 transition">
+                            <i class="fa-solid fa-book mr-2"></i> Publication
+                        </button>
+                        <button onclick="switchAdminTab('gallery')" id="tab-btn-gal" class="px-6 py-2 rounded-md text-sm font-bold text-gray-500 hover:text-gray-700 transition">
+                            <i class="fa-solid fa-images mr-2"></i> Gallery
+                        </button>
+                    </div>
+                    <button onclick="logout()" class="px-4 py-2 text-sm font-medium bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                        <i class="fa-solid fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+
+            <div id="admin-publications" class="flex flex-col md:flex-row gap-8">
+                <div class="w-full md:w-1/3 lg:w-1/4">
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sticky top-24">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-bold text-gray-900" id="form-title">Add Publications</h3>
+                            <button onclick="resetPubForm()" class="text-xs text-gray-500 hover:text-lab-600 underline">Reset</button>
+                        </div>
+                        
+                        <form id="publication-form" onsubmit="handlePubSubmit(event)" class="space-y-4">
+                            <input type="hidden" id="pub-id">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Research Title</label>
+                                <input type="text" id="pub-title" required placeholder="Enter research title" class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-lab-500 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Author</label>
+                                <input type="text" id="pub-author" required placeholder="Enter author name" class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-lab-500 outline-none">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Year</label>
+                                    <input type="number" id="pub-year" required placeholder="2023" class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-lab-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-1">Type</label>
+                                    <select id="pub-type" aria-label="Publication type" class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-lab-500 bg-white">
+                                        <option value="Journal">Journal</option>
+                                        <option value="Proceedings">Proceedings</option>
+                                        <option value="Thesis">Thesis</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Abstract</label>
+                                <textarea id="pub-abstract" rows="3" placeholder="Enter abstract" class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-lab-500 outline-none"></textarea>
+                            </div>
+                            <button type="submit" id="btn-submit-pub" class="w-full py-2.5 bg-lab-600 hover:bg-lab-700 text-white rounded-lg font-bold shadow-md transition">
+                                <i class="fa-solid fa-save mr-2"></i> Save
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-2/3 lg:w-3/4">
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead class="bg-gray-50 border-b border-gray-200 text-xs uppercase text-gray-500 font-semibold">
+                                    <tr>
+                                        <th class="p-4">Title & Abstract</th>
+                                        <th class="p-4 w-32">Author</th>
+                                        <th class="p-4 w-24 text-center">Type</th>
+                                        <th class="p-4 w-24 text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-table-pub" class="text-sm divide-y divide-gray-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="admin-gallery" class="hidden flex flex-col md:flex-row gap-8">
+                <div class="w-full md:w-1/3 lg:w-1/4">
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sticky top-24">
+                        <div class="mb-6">
+                            <h3 class="text-lg font-bold text-gray-900">Add Picture</h3>
+                            <p class="text-xs text-gray-500">Format JPG/PNG.</p>
+                        </div>
+                        
+                        <form id="gallery-form" onsubmit="handleGallerySubmit(event)" class="space-y-4">
+                            <div>
+                                <label for="gal-title" class="block text-sm font-semibold text-gray-700 mb-1">Title/Description</label>
+                                <input type="text" id="gal-title" required title="Gallery title" class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-lab-500 outline-none" placeholder="Kegiatan Lab...">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Pilih File Foto</label>
+                                <input type="file" id="gal-file" accept="image/*" required class="w-full px-4 py-2 rounded-lg border border-gray-200 focus:ring-2 focus:ring-lab-500 outline-none bg-white text-sm">
+                            </div>
+                            <div id="upload-loading" class="hidden text-center text-sm text-lab-600">
+                                <i class="fa-solid fa-spinner fa-spin"></i> Uploading...
+                            </div>
+                            <button type="submit" id="btn-submit-gal" class="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-bold shadow-md transition">
+                                <i class="fa-solid fa-plus mr-2"></i> Upload & save
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-2/3 lg:w-3/4">
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                        <h3 class="font-bold mb-4">List Gallery Picture</h3>
+                        <div id="admin-gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500">
+            &copy; 2025 MATESE Laboratory. All rights reserved.
+        </div>
+    </footer>
+
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md mx-4">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-lab-600 rounded-full flex items-center justify-center text-white mx-auto mb-4">
+                    <i class="fa-solid fa-lock text-2xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900">Admin Login</h2>
+                <p class="text-gray-500 text-sm">Fill credetial key for access admin panel</p>
+            </div>
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Username</label>
+                    <input type="text" id="login-username" required placeholder="Enter username" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:ring-2 focus:ring-lab-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+                    <input type="password" id="login-password" required placeholder="Enter password" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:ring-2 focus:ring-lab-500 outline-none">
+                </div>
+                <button type="submit" class="w-full py-3 bg-lab-600 hover:bg-lab-700 text-white rounded-lg font-bold shadow-md transition">
+                    <i class="fa-solid fa-sign-in-alt mr-2"></i> Login
+                </button>
+            </form>
+            <button onclick="closeLoginModal()" aria-label="Close login modal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <i class="fa-solid fa-times text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 right-5 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <div class="bg-gray-900 text-white px-6 py-3 rounded-lg shadow-2xl flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-green-400"></i>
+            <span id="toast-message">Success</span>
+        </div>
+    </div>
+
+    <script>
+        let publications = [];
+        let galleryItems = [];
+        let isLoggedIn = false;
+        
+        // --- KONEKSI KE PHP ---
+        const API_URL = 'api.php'; 
+
+        async function init() {
+            try {
+                // Ambil data dari PHP
+                const res = await fetch(API_URL + '?action=get_data&t=' + new Date().getTime());
+                const data = await res.json();
+                
+                publications = data.publications || [];
+                galleryItems = data.gallery || [];
+                isLoggedIn = data.is_logged_in || false;
+
+                updateUIForAuth();
+                renderPublicPublications();
+                renderGallery();
+                renderAdminPubTable();
+                renderAdminGalleryGrid();
+            } catch (error) {
+                console.error("Gagal koneksi:", error);
+                showToast("Gagal koneksi ke server");
+            }
+        }
+
+        // --- AUTH & NAV ---
+        function checkAuthAction() {
+            if (isLoggedIn) {
+                switchView('admin');
+            } else {
+                showLoginModal();
+            }
+        }
+
+        function updateUIForAuth() {
+            const btnText = document.getElementById('auth-btn-text');
+            const mobText = document.getElementById('mobile-auth-text');
+            
+            // Perbaikan agar elemen ditemukan sebelum diubah
+            if(btnText) btnText.textContent = isLoggedIn ? "Admin Panel" : " Admin";
+            if(mobText) mobText.textContent = isLoggedIn ? "Admin Panel" : " Admin";
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value;
+            const p = document.getElementById('login-password').value;
+
+            // Login lewat PHP
+            try {
+                const res = await fetch(API_URL + '?action=login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username: u, password: p})
+                });
+                const result = await res.json();
+
+                if (result.status === 'success') {
+                    isLoggedIn = true;
+                    closeLoginModal();
+                    updateUIForAuth();
+                    switchView('admin');
+                    showToast("Login Berhasil!");
+                } else {
+                    showToast(result.message || "Login Gagal!");
+                }
+            } catch (err) {
+                showToast("Error koneksi");
+            }
+        }
+
+        async function logout() {
+            await fetch(API_URL + '?action=logout');
+            isLoggedIn = false;
+            updateUIForAuth();
+            switchView('public');
+            showToast("Berhasil Logout");
+        }
+
+        // --- SIMPAN DATA (KE JSON VIA PHP) ---
+        async function saveData() {
+            await fetch(API_URL + '?action=save_data', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    publications: publications,
+                    gallery: galleryItems
+                })
+            });
+        }
+
+        // --- NAVIGATION UI ---
+        function switchView(viewName) {
+            document.getElementById('public-view').classList.toggle('hidden', viewName === 'admin');
+            document.getElementById('admin-view').classList.toggle('hidden', viewName !== 'admin');
+            window.scrollTo(0,0);
+        }
+
+        function switchAdminTab(tabName) {
+            const pubTab = document.getElementById('admin-publications');
+            const galTab = document.getElementById('admin-gallery');
+            const btnPub = document.getElementById('tab-btn-pub');
+            const btnGal = document.getElementById('tab-btn-gal');
+
+            if(tabName === 'publications') {
+                pubTab.classList.remove('hidden');
+                galTab.classList.add('hidden');
+                btnPub.classList.add('bg-white', 'text-lab-700', 'shadow-sm');
+                btnPub.classList.remove('text-gray-500');
+                btnGal.classList.remove('bg-white', 'text-lab-700', 'shadow-sm');
+                btnGal.classList.add('text-gray-500');
+            } else {
+                pubTab.classList.add('hidden');
+                galTab.classList.remove('hidden');
+                btnGal.classList.add('bg-white', 'text-lab-700', 'shadow-sm');
+                btnGal.classList.remove('text-gray-500');
+                btnPub.classList.remove('bg-white', 'text-lab-700', 'shadow-sm');
+                btnPub.classList.add('text-gray-500');
+            }
+        }
+
+        function scrollToSection(id) {
+            switchView('public');
+            setTimeout(() => {
+                const el = document.getElementById(id);
+                if(el) window.scrollTo({ top: el.offsetTop - 80, behavior: 'smooth' });
+            }, 50);
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // --- PUBLICATION FUNCTIONS ---
+        function renderPublicPublications() {
+            const container = document.getElementById('public-list');
+            const search = document.getElementById('public-search').value.toLowerCase();
+            container.innerHTML = '';
+            
+            const filtered = publications.filter(p => p.title.toLowerCase().includes(search));
+            filtered.forEach(pub => {
+                container.innerHTML += `
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-lg border border-gray-100 p-6 transition flex flex-col h-full">
+                        <div class="flex justify-between mb-4">
+                            <span class="px-3 py-1 bg-lab-50 text-lab-700 text-xs font-bold rounded-full border border-lab-100 uppercase">${pub.type}</span>
+                            <span class="text-gray-400 text-sm"><i class="fa-regular fa-calendar mr-1"></i> ${pub.year}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2">${pub.title}</h3>
+                        <p class="text-gray-500 text-sm mb-4 line-clamp-3 flex-grow">${pub.abstract}</p>
+                        <div class="pt-4 border-t border-gray-50 text-sm text-gray-700 font-medium">
+                            <i class="fa-solid fa-user-pen mr-2 text-lab-500"></i> ${pub.author}
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function renderAdminPubTable() {
+            const tbody = document.getElementById('admin-table-pub');
+            tbody.innerHTML = '';
+            publications.forEach(pub => {
+                tbody.innerHTML += `
+                    <tr class="hover:bg-gray-50 border-b border-gray-100">
+                        <td class="p-4"><div class="font-bold text-gray-900">${pub.title}</div></td>
+                        <td class="p-4 text-gray-600">${pub.author}</td>
+                        <td class="p-4 text-center"><span class="text-xs font-bold bg-gray-100 px-2 py-1 rounded">${pub.type}</span></td>
+                        <td class="p-4 text-center">
+                            <button onclick="editPub(${pub.id})" class="text-amber-500 hover:text-amber-700 mx-1"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="deletePub(${pub.id})" class="text-red-500 hover:text-red-700 mx-1"><i class="fa-solid fa-trash"></i></button>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        async function handlePubSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('pub-id').value;
+            const data = {
+                title: document.getElementById('pub-title').value,
+                author: document.getElementById('pub-author').value,
+                year: document.getElementById('pub-year').value,
+                type: document.getElementById('pub-type').value,
+                abstract: document.getElementById('pub-abstract').value
+            };
+
+            if (id) {
+                const idx = publications.findIndex(p => p.id == id);
+                publications[idx] = { id: parseInt(id), ...data };
+                showToast("Data diperbarui!");
+            } else {
+                const newId = publications.length > 0 ? Math.max(...publications.map(p => p.id)) + 1 : 1;
+                publications.push({ id: newId, ...data });
+                showToast("Jurnal ditambahkan!");
+            }
+            
+            await saveData();
+            resetPubForm();
+            renderAdminPubTable();
+            renderPublicPublications();
+        }
+
+        function editPub(id) {
+            const pub = publications.find(p => p.id == id);
+            document.getElementById('pub-id').value = pub.id;
+            document.getElementById('pub-title').value = pub.title;
+            document.getElementById('pub-author').value = pub.author;
+            document.getElementById('pub-year').value = pub.year;
+            document.getElementById('pub-type').value = pub.type;
+            document.getElementById('pub-abstract').value = pub.abstract;
+            document.getElementById('form-title').innerText = "Edit Publikasi";
+            document.getElementById('btn-submit-pub').innerText = "Update Data";
+        }
+
+        async function deletePub(id) {
+            if(confirm('Hapus jurnal ini?')) {
+                publications = publications.filter(p => p.id !== id);
+                await saveData();
+                renderAdminPubTable();
+                renderPublicPublications();
+                showToast("Data dihapus!");
+            }
+        }
+
+        function resetPubForm() {
+            document.getElementById('publication-form').reset();
+            document.getElementById('pub-id').value = '';
+            document.getElementById('form-title').innerText = "Tambah Publikasi";
+            document.getElementById('btn-submit-pub').innerText = "Simpan";
+        }
+
+        // --- GALLERY FUNCTIONS (UPLOAD GAMBAR AKTIF) ---
+        async function handleGallerySubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('gal-title').value;
+            const fileInput = document.getElementById('gal-file');
+            const file = fileInput.files[0];
+
+            if(!file) return alert("Pilih file dulu!");
+
+            // Loading state
+            document.getElementById('upload-loading').classList.remove('hidden');
+            document.getElementById('btn-submit-gal').disabled = true;
+
+            try {
+                // Upload File ke PHP
+                const formData = new FormData();
+                formData.append('image', file);
+
+                const res = await fetch(API_URL + '?action=upload_image', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await res.json();
+
+                if (result.status === 'success') {
+                    const newId = galleryItems.length > 0 ? Math.max(...galleryItems.map(p => p.id)) + 1 : 1;
+                    
+                    // Simpan data ke JSON dengan URL dari server
+                    galleryItems.push({
+                        id: newId,
+                        title: title,
+                        url: result.url 
+                    });
+
+                    await saveData(); 
+                    
+                    document.getElementById('gallery-form').reset();
+                    renderGallery();
+                    renderAdminGalleryGrid();
+                    showToast("Foto berhasil diupload!");
+                } else {
+                    alert("Gagal upload: " + result.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Terjadi kesalahan koneksi.");
+            } finally {
+                document.getElementById('upload-loading').classList.add('hidden');
+                document.getElementById('btn-submit-gal').disabled = false;
+            }
+        }
+
+        function renderGallery() {
+            const container = document.getElementById('gallery-list');
+            container.innerHTML = '';
+            galleryItems.forEach(item => {
+                container.innerHTML += `
+                    <div class="relative group overflow-hidden rounded-xl shadow-md cursor-pointer h-64 bg-gray-200">
+                        <img src="${item.url}" alt="${item.title}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                            <p class="text-white font-bold">${item.title}</p>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function renderAdminGalleryGrid() {
+            const container = document.getElementById('admin-gallery-grid');
+            container.innerHTML = '';
+            galleryItems.forEach(item => {
+                container.innerHTML += `
+                    <div class="relative rounded-lg overflow-hidden h-32 group border border-gray-200 bg-gray-100">
+                        <img src="${item.url}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-2">
+                            <button onclick="deleteGalleryItem(${item.id})" class="text-white bg-red-600 p-2 rounded-full hover:bg-red-700 text-xs">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-0 w-full bg-black/70 text-white text-[10px] p-1 truncate text-center">${item.title}</div>
+                    </div>`;
+            });
+        }
+
+        async function deleteGalleryItem(id) {
+            if(confirm('Hapus foto ini dari galeri?')) {
+                galleryItems = galleryItems.filter(p => p.id !== id);
+                await saveData();
+                renderGallery();
+                renderAdminGalleryGrid();
+                showToast("Foto dihapus!");
+            }
+        }
+
+        // --- UTILS ---
+        function showLoginModal() {
+            document.getElementById('login-modal').classList.remove('hidden');
+            document.getElementById('login-username').focus();
+        }
+
+        function closeLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+            document.getElementById('login-form').reset();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+        }
+
+        // Start App
+        init();
+        switchView('public');
+    </script>
+</body>
+</html>

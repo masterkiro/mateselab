@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publication Form - MATESE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        lab: { 50:'#f0f9ff', 100:'#e0f2fe', 500:'#0ea5e9', 600:'#0284c7', 800:'#075985', 900:'#0c4a6e' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <nav class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="./" class="flex items-center gap-2 text-gray-600 hover:text-lab-600 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Home
+                </a>
+                <h1 class="font-bold text-xl text-gray-900">Publication <span class="text-lab-600">Form</span></h1>
+                <div class="w-20"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow py-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="mb-10">
+                <h1 class="text-3xl md:text-4xl font-bold text-lab-900 uppercase tracking-tight">Publication Form</h1>
+                <div class="h-1.5 w-24 bg-amber-500 mt-4 rounded-full"></div>
+            </div>
+
+            <p class="text-gray-600 mb-8 text-lg">
+                Dear MATESE Participant, Please choose one of publication output for your paper.
+            </p>
+
+            <form id="academic-form" onsubmit="submitPaper(event)" class="space-y-6">
+                
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">Name of Presenter</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <input type="text" id="paper-name" required placeholder="Name of Presenter" 
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">Institution</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </span>
+                        <input type="text" id="paper-inst" required placeholder="Your Institution" 
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">Title of Article</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </span>
+                        <input type="text" id="paper-title" required placeholder="Your Title" 
+                            class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">Preferred Publication Output</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+                            <i class="fa-solid fa-book-open"></i>
+                        </span>
+                                <select id="paper-output" aria-label="Preferred Publication Output" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition bg-white appearance-none">
+                            <option value="" disabled selected>Select Publication Output</option>
+                            <option value="Abstract Proceeding">Abstract Proceeding with ISSN</option>
+                            <option value="AIP Conference">AIP Conference Proceeding</option>
+                            <option value="Indonesian Journal of Chemistry">Indonesian Journal of Chemistry</option>
+                            <option value="Malaysian Journal of Science">Malaysian Journal of Science</option>
+                            <option value="Jurnal Bahan Alam">Jurnal Bahan Alam Terbarukan</option>
+                            <option value="Jurnal Rekayasa Proses">Jurnal Rekayasa Proses</option>
+                        </select>
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-500">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="text-sm text-gray-500 italic p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    Note: For paper submission, there are some options for the author.
+                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li>Submit the article coordinated by the Committee</li>
+                        <li>Submit the article assisted by Klinik Jurnal Assistance Service</li>
+                    </ul>
+                </div>
+
+                <div class="border border-gray-300 rounded-md p-3 bg-gray-50 w-fit flex items-center gap-4 shadow-sm">
+                    <input type="checkbox" id="captcha" required class="w-6 h-6 text-lab-600 rounded focus:ring-lab-500 cursor-pointer">
+                    <label for="captcha" class="text-sm text-gray-700 font-medium cursor-pointer">Saya bukan robot</label>
+                    <div class="flex flex-col items-center ml-4">
+                        <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png" alt="captcha" class="w-8 opacity-70">
+                        <span class="text-[8px] text-gray-400">reCAPTCHA</span>
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-submit" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded shadow-md transition transform hover:-translate-y-0.5 w-full md:w-auto">
+                    Submit
+                </button>
+
+            </form>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-8 text-center text-sm mt-12">
+        &copy; 2025 MATESE Laboratory. All rights reserved.
+    </footer>
+
+    <div id="toast" class="fixed bottom-5 right-5 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <div class="bg-gray-900 text-white px-6 py-3 rounded-lg shadow-2xl flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-green-400"></i>
+            <span id="toast-message">Berhasil</span>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'api.php';
+
+        async function submitPaper(event) {
+            event.preventDefault(); // Mencegah reload halaman
+
+            // Ambil data dari form
+            const formData = {
+                name: document.getElementById('paper-name').value,
+                institution: document.getElementById('paper-inst').value,
+                title: document.getElementById('paper-title').value,
+                output: document.getElementById('paper-output').value
+            };
+
+            const btn = document.getElementById('btn-submit');
+            const originalText = btn.innerText;
+            
+            // Ubah tombol jadi loading
+            btn.disabled = true;
+            btn.innerText = "Mengirim...";
+            btn.classList.add('opacity-70');
+
+            try {
+                // Kirim ke API.PHP dengan action 'submit_paper'
+                const res = await fetch(`${API_URL}?action=submit_paper`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await res.json();
+
+                if (result.status === 'success') {
+                    showToast("Paper berhasil disubmit!");
+                    document.getElementById('academic-form').reset(); // Kosongkan form
+                } else {
+                    showToast("Gagal: " + result.message);
+                }
+
+            } catch (error) {
+                console.error(error);
+                showToast("Terjadi kesalahan koneksi");
+            } finally {
+                // Kembalikan tombol seperti semula
+                btn.disabled = false;
+                btn.innerText = originalText;
+                btn.classList.remove('opacity-70');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divisi Publikasi - MATESE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        // BAGIAN 1: Warna Biru (Sky Blue)
+                        theme: { 50:'#f0f9ff', 100:'#e0f2fe', 500:'#0ea5e9', 600:'#0284c7', 900:'#0c4a6e' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <nav class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="./" class="flex items-center gap-2 text-gray-600 hover:text-theme-600 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Home
+                </a>
+                <h1 class="font-bold text-xl text-gray-900">Divisi <span class="text-theme-600">Publikasi</span></h1>
+                <div class="w-20"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        <div class="bg-theme-600 text-white py-16">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-6 backdrop-blur-sm">
+                    <i class="fa-solid fa-bullhorn text-3xl"></i> 
+                </div>
+                <h1 class="text-4xl font-bold mb-4">Media & Informasi</h1>
+                <p class="text-theme-100 text-lg">Pusat informasi kegiatan, branding organisasi, dan pengelolaan sosial media.</p>
+            </div>
+        </div>
+
+        <section class="max-w-7xl mx-auto px-4 py-12">
+            <h2 class="text-2xl font-bold mb-6 border-l-4 border-theme-500 pl-4">Berita Terbaru</h2>
+            <div id="content-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="col-span-full text-center text-gray-400 py-10">
+                    <i class="fa-solid fa-spinner fa-spin mr-2"></i> Memuat data...
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const API_URL = 'api.php';
+        
+        // BAGIAN 3: Kategori
+        const PAGE_CATEGORY = 'publikasi'; 
+
+        async function loadData() {
+            try {
+                const res = await fetch(`${API_URL}?action=get_data&category=${PAGE_CATEGORY}&t=${new Date().getTime()}`);
+                const data = await res.json();
+                const container = document.getElementById('content-list');
+                container.innerHTML = '';
+                const items = data.publications || [];
+
+                if(items.length === 0) {
+                    container.innerHTML = `<div class="col-span-full text-center text-gray-500 bg-white p-8 rounded-xl border border-dashed border-gray-300">Belum ada publikasi.</div>`;
+                    return;
+                }
+
+                items.forEach(item => {
+                    container.innerHTML += `
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition">
+                            <span class="text-xs font-bold text-theme-600 bg-theme-50 px-2 py-1 rounded mb-3 inline-block uppercase">Berita</span>
+                            <h3 class="font-bold text-lg mb-2">${item.title}</h3>
+                            <p class="text-gray-500 text-sm line-clamp-3">${item.abstract}</p>
+                        </div>
+                    `;
+                });
+            } catch (error) { console.error(error); }
+        }
+        loadData();
+    </script>
+</body>
+</html>
