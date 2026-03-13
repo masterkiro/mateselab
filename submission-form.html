@@ -1,458 +1,497 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <title>CATAChE</title>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <meta content="" name="keywords">
-  <meta content="" name="description">
-
-  <!-- Favicons -->
-  <link href="img/CATAChE-logo.png" rel="icon">
-  <!-- <link href="img/apple-touch-icon.png" rel="apple-touch-icon"> -->
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,700,700i|Raleway:300,400,500,700,800" rel="stylesheet">
-
-  <!-- Bootstrap CSS File -->
-  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Libraries CSS Files -->
-  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
-  <link href="lib/animate/animate.min.css" rel="stylesheet">
-  <link href="lib/venobox/venobox.css" rel="stylesheet">
-  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-
-  <!-- Main Stylesheet File -->
-  <link href="css/style.css" rel="stylesheet">
-
-  <!-- Custom Eye-Catchy Styling -->
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #f5f7fa;
-      min-height: 100vh;
-      font-family: 'Open Sans', sans-serif;
-    }
-
-    #main {
-      padding: 60px 20px;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 60px;
-    }
-
-    .section-header h2 {
-      font-size: 42px;
-      font-weight: 700;
-      color: #0066cc;
-      margin-bottom: 15px;
-      letter-spacing: -0.5px;
-    }
-
-    .section-header h2::after {
-      content: '';
-      display: block;
-      width: 100px;
-      height: 5px;
-      background: #ffa500;
-      margin: 15px auto 0;
-      border-radius: 3px;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .contact-form {
-      background: white;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      padding: 40px;
-      overflow: hidden;
-    }
-
-    .row {
-      gap: 30px;
-      display: flex;
-      flex-wrap: wrap;
-    }
-
-    .col-8, .col-4 {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .col-8 {
-      flex: 1;
-      min-width: 300px;
-    }
-
-    .col-4 {
-      flex: 0 0 280px;
-    }
-
-    .fs-3 {
-      color: #0066cc;
-      font-weight: 700;
-      font-size: 18px;
-      margin-bottom: 25px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .form-label {
-      color: #333;
-      font-weight: 600;
-      margin-bottom: 10px;
-      font-size: 13px;
-      text-transform: capitalize;
-      letter-spacing: 0.3px;
-    }
-
-    .form-control, .input-group {
-      margin-bottom: 20px;
-    }
-
-    .form-control {
-      border: 1px solid #d9d9d9;
-      border-radius: 6px;
-      padding: 12px 14px;
-      font-size: 14px;
-      transition: all 0.3s ease;
-      background: #fafbfc;
-    }
-
-    .form-control::placeholder {
-      color: #999;
-    }
-
-    .form-control:focus {
-      border-color: #0066cc;
-      background: white;
-      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
-      outline: none;
-    }
-
-    .input-group-text {
-      background: transparent;
-      color: #999;
-      border: 1px solid #d9d9d9;
-      border-right: none;
-      border-radius: 6px 0 0 6px;
-      font-size: 16px;
-    }
-
-    .input-group .form-control {
-      border-radius: 0 6px 6px 0;
-      border-left: none;
-    }
-
-    .input-group .form-control:focus {
-      border-left: 1px solid #0066cc;
-    }
-
-    select.form-control {
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23999' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      padding-right: 35px;
-    }
-
-    .col-4 h3 {
-      color: #0066cc;
-      font-weight: 700;
-      font-size: 20px;
-      margin-bottom: 25px;
-      text-transform: capitalize;
-    }
-
-    .col-4 .row {
-      gap: 0;
-    }
-
-    .col-lg-12 {
-      background: #f5f7fa;
-      padding: 20px;
-      border-radius: 8px;
-      border-left: 4px solid #ffa500;
-    }
-
-    .col-lg-12 b p {
-      color: #333;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .col-lg-12 i p {
-      color: #0066cc;
-      font-style: normal;
-      margin-top: 15px;
-      padding-top: 15px;
-      border-top: 1px solid #e0e0e0;
-      font-size: 13px;
-    }
-
-    .g-recaptcha {
-      margin: 30px 0;
-      padding: 15px;
-      background: transparent;
-      border-radius: 6px;
-      display: flex;
-      justify-content: flex-start;
-    }
-
-    .button, .btn-success {
-      background: #0066cc;
-      border: none;
-      border-radius: 6px;
-      padding: 13px 35px;
-      font-size: 14px;
-      font-weight: 600;
-      color: white;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      text-transform: capitalize;
-      letter-spacing: 0.3px;
-      margin-top: 20px;
-      box-shadow: 0 2px 6px rgba(0, 102, 204, 0.2);
-    }
-
-    .button:hover, .btn-success:hover {
-      background: #0052a3;
-      box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
-    }
-
-    .button:active, .btn-success:active {
-      transform: scale(0.98);
-    }
-
-    @media (max-width: 768px) {
-      .contact-form {
-        padding: 25px;
-      }
-
-      .row {
-        flex-direction: column;
-      }
-
-      .col-8, .col-4 {
-        max-width: 100% !important;
-      }
-
-      .section-header h2 {
-        font-size: 28px;
-      }
-    }
-  </style>
-
-  <!-- =======================================================
-    Theme Name: TheEvent
-    Theme URL: https://bootstrapmade.com/theevent-conference-event-bootstrap-template/
-    Author: BootstrapMade.com
-    License: https://bootstrapmade.com/license/
-  ======================================================= -->
-  <script src='https://www.google.com/recaptcha/api.js?hl=id'></script>
-</head>
-
-<body>
-
-  <main id="main" class="main-page">
-
-    <!--==========================
-      Speaker Details Section
-    ============================-->
-    <section id="speakers-details" class="wow fadeIn">
-      <div class="container">
-        <div class="section-header">
-          <h2>Submission Form</h2>
-          <!-- <p>Praesentium ut qui possimus sapiente nulla.</p> -->
-        </div>
-<form class="contact-form" id="submissionForm" enctype="multipart/form-data">
-        <div class="row">
-            <div class="col-8">
-                <b><p class="fs-3 mb-4">Submission Detail</p></b>
-                <input type="hidden" name="func" value="add_registration">
-                <label for="basic-name" class="form-label">First Name*</label>
-                <div class="input-group mb-3">
-                    <span class="input-group-text" id="basic-addon1"><i class="fa fa-user"></i></span>
-                    <input type="text" class="form-control" name="first_name" placeholder="First Name" id="basic-name" aria-describedby="basic-addon1" required>
-                </div>
-                <label for="basic-name" class="form-label">Last Name</label>
-                <div class="input-group mb-3">
-                    <span class="input-group-text" id="basic-addon1"><i class="fa fa-user"></i></span>
-                    <input type="text" class="form-control" name="last_name" placeholder="Last Name" value="" id="basic-name" aria-describedby="basic-addon1">
-                </div>
-                <label for="basic-emai" class="form-label">Email*</label>
-                <div class="input-group mb-3">
-                    <span class="input-group-text" id="basic-addon2"><i class="fa fa-envelope-o"></i></span>
-                    <input type="text" class="form-control" name="email" placeholder="Your Email" id="basic-emai" aria-describedby="basic-addon2" required>
-                </div>
-                <label for="basic-phone" class="form-label">Whatsapp Number*</label>
-                <div class="input-group mb-3">
-                    <span class="input-group-text" id="basic-addon3"><i class="fa fa-phone"></i></span>
-                    <input type="text" class="form-control" name="phone" placeholder="62XXXXXXXXXXXXX Indicate Your Country" id="basic-phone" aria-describedby="basic-addon3" required>
-                </div>
-                <label for="basic-office" class="form-label">Institution*</label>
-                <div class="input-group mb-3">
-                    <span class="input-group-text" id="basic-addon4"><i class="fa fa-building"></i></span>
-                    <input type="text" class="form-control" name="institution" placeholder="Institution" id="basic-office" aria-describedby="basic-addon4" required>
-                </div>
-                <label for="basic-participant" class="form-label">Participant Type*</label>
-                <div class="input-group mb-3">
-                    <select name="participant" class="form-control">
-                        <option value="" data-member="">Please Select Option</option>
-                        <option value="Presenter">Presenter</option>
-                        <option value="Non Presenter">Non Presenter</option>
-                    </select>
-                </div>
-                <label for="basic-nationality" class="form-label">Participant Nationality*</label>
-                <div class="input-group mb-3">
-                    <select name="nationality" class="form-control">
-                        <option value="" data-member="">Please Select Nationality</option>
-                        <option value="Indonesian">Indonesian</option>
-                        <option value="Non Indonesian">Non Indonesian</option>
-                    </select>
-                </div>
-                <label for="basic-country" class="form-label">Country*</label>
-                <div class="input-group mb-3">
-                    <span class="input-group-text" id="basic-addon5"><i class="fa fa-flag"></i></span>
-                    <input type="text" class="form-control" name="country" placeholder="Country" id="basic-country" aria-describedby="basic-addon5" value="" required>
-                </div>
-                <label for="basic-subtopic" class="form-label">Sub-Topic*</label>
-                <div class="input-group mb-3">
-                    <select name="sub_topic" class="form-control">
-                        <option value="" data-member="">Please Select Option</option>
-                        <option value="Advanced and New Materials">Advanced and New Materials</option>
-                        <option value="Biotechnology and Bioprocess Engineering">Biotechnology and Bioprocess Engineering</option>
-                        <option value="Environmental Science and Technology">Environmental Science and Technology</option>
-                        <option value="Renewable and Energy Conversion">Renewable and Energy Conversion</option>
-                        <option value="Thermodynamics and Separation Process">Thermodynamics and Separation Process</option>
-                        <option value="Chemical Reaction Engineering and Catalysis">Chemical Reaction Engineering and Catalysis</option>
-                        <option value="Food and Pharmaceutical Technology">Food and Pharmaceutical Technology</option>
-                        <option value="Chemical Industrial Safety and Management">Chemical Industrial Safety and Management</option>
-                        <option value="Process Systems Engineering">Process Systems Engineering</option>
-                        <option value="Chemical Engineering Education ">Chemical Engineering Education </option>
-                    </select>
-                </div>
-                <label for="basic-presence" class="form-label">Presence*</label>
-                <div class="input-group mb-3">
-                    <select name="presence" class="form-control">
-                        <option value="" data-member="">Please Select Option</option>
-                        <option value="Online">Online</option>
-                        <option value="Offline">Offline</option>
-                    </select>
-                </div>
-                <label for="basic-upload" class="form-label">Payment Proof (JPG, JPEG, PNG, PDF)*</label>
-                <div class="input-group mb-3">
-                    <span class="input-group-text" id="basic-addon8"><i class="fa fa-upload"></i></span>
-                    <input type="file" name="payment" class="form-control" id="basic-upload" accept=".jpg,.jpeg,.png,.pdf" required>
-                </div>
-                <label for="basic-upload" class="form-label">Abstract (PDF, DOC, DOCX)*</label><br>
-				<span>Note: For non Presenter participants, upload your transfer proof in this slot</span>
-                <div class="input-group mb-3">
-                    <span class="input-group-text" id="basic-addon8"><i class="fa fa-upload"></i></span>
-                    <input type="file" name="abstract" class="form-control" placeholder="Upload Abstract" id="basic-upload" aria-describedby="basic-addon8" required>
-                </div>
-                <label for="basic-cost" class="form-label">How do you get information about this event?*</label>
-                <div class="input-group mb-3">
-                    <select name="information_source" class="form-control">
-                        <option value="" data-member="">Please Select Option</option>
-                        <option value="Instagram">Instagram</option>
-                        <option value="Facebook">Facebook</option>
-                        <option value="Marketing Email">Marketing Email</option>
-                        <option value="University Website">University Website</option>
-                    </select>
-                </div>
-                <div class="g-recaptcha" data-sitekey="6LcK4H4pAAAAANvmlXzeKsQAdWizZzUacBJ1D3Gm" id="verifikasi"></div>
-                <button type="submit" class="button btn btn-success">Submit</button>
-            </div>
-            <div class="col-4">
-              <h3>Payment</h3>
-              <div class="row">
-                <div class="col-lg-12 mt-4">
-                  <b><p class="fs-2 mb-1">Participant</p></b>
-                  <b><p class="fs-2 mb-1">Bank: Mandiri</p></b>
-                  <b><p class="fs-2 mb-1">Account Number : 1080027937516</p></b>
-                  <b><p class="fs-2 mb-1">Account Name: Revasha Fitricia</p></b>
-                  <i><p class="fs-2 mb-1">Transfer News: CATAChE_Name of Presenter</p></i>
-                </div>
-              </div>
-                
-            </div>
-        </div>
-      </form>
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- JavaScript Libraries -->
-  <script src="lib/jquery/jquery.min.js"></script>
-  <script src="lib/jquery/jquery-migrate.min.js"></script>
-  <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="lib/easing/easing.min.js"></script>
-  <script src="lib/superfish/hoverIntent.js"></script>
-  <script src="lib/superfish/superfish.min.js"></script>
-  <script src="lib/wow/wow.min.js"></script>
-  <script src="lib/venobox/venobox.min.js"></script>
-  <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-
-  <!-- Contact Form JavaScript File -->
-  <script src="contactform/contactform.js"></script>
-
-  <!-- Template Main Javascript File -->
-  <script src="js/main.js"></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"d7da89452fea4bb28a2893afc7db16f6","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
-
-<!-- Form Submission JavaScript -->
-<script>
-document.getElementById('submissionForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    
-    const submitBtn = document.querySelector('button[type="submit"]');
-    const originalText = submitBtn.textContent;
-    submitBtn.textContent = 'Submitting...';
-    submitBtn.disabled = true;
-    
-    try {
-        const formData = new FormData(this);
-        
-        const response = await fetch('api.php?action=submit_registration', {
-            method: 'POST',
-            body: formData
-        });
-        
-        const result = await response.json();
-        
-        if (result.status === 'success') {
-            alert('Submission Successful! Thank you for submitting.');
-            this.reset();
-        } else {
-            alert('Submission Failed: ' + (result.message || 'Please try again.'));
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Form - MATESE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        lab: { 50:'#f0f9ff', 100:'#e0f2fe', 500:'#0ea5e9', 600:'#0284c7', 800:'#075985', 900:'#0c4a6e' }
+                    }
+                }
+            }
         }
-    } catch (error) {
-        console.error('Error:', error);
-        alert('Network error. Please try again.');
-    }
-    
-    submitBtn.textContent = originalText;
-    submitBtn.disabled = false;
-});
-</script>
-</body>
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
 
+    <nav class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="./" class="flex items-center gap-2 text-gray-600 hover:text-lab-600 transition">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Home
+                </a>
+                <h1 class="font-bold text-xl text-gray-900">Submission <span class="text-lab-600">Form</span></h1>
+                <div class="w-20"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-12 header-title-section">
+                <h1 class="text-3xl md:text-5xl font-bold text-lab-900 uppercase tracking-tight">Submission Form</h1>
+                <div class="h-1.5 w-24 bg-amber-500 mt-6 md:mt-4 mx-auto md:mx-0 rounded-full hidden md:block"></div>
+                <!-- <p class="text-gray-500 mt-4 text-lg">Please fill out the form carefully to register for the event.</p> -->
+            </div>
+
+            <!-- Success Screen -->
+            <div id="success-screen" class="hidden text-center py-20 px-6 bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 mb-16 max-w-2xl mx-auto">
+                <div class="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-green-200">
+                    <i class="fa-solid fa-check text-5xl text-white"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-gray-900 mb-4 tracking-tight">Submission Successful!</h3>
+                <p class="text-gray-500 text-lg mb-10 leading-relaxed">Thank you for registering. Your data and files have been securely saved on our server.</p>
+                <a href="./" class="px-10 py-4 bg-lab-600 hover:bg-lab-700 text-white font-bold rounded-xl shadow-md transition-all inline-block hover:-translate-y-1 hover:shadow-lg">
+                    Return to Home
+                </a>
+            </div>
+
+            <div id="form-container" class="flex flex-col lg:flex-row gap-10 lg:gap-16">
+                <!-- Left: Form -->
+                <div class="w-full lg:w-2/3">
+                    <form id="submissionForm" enctype="multipart/form-data" class="bg-white p-8 md:p-10 rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100">
+                        <input type="hidden" name="func" value="add_registration">
+                        
+                        <h3 class="text-2xl font-bold text-gray-900 mb-8 pb-4 border-b border-gray-100 flex items-center gap-3">
+                            <i class="fa-solid fa-user-pen text-lab-500"></i> Participant Details
+                        </h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">First Name <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400"><i class="fa-solid fa-user"></i></span>
+                                    <input type="text" name="first_name" required placeholder="First Name" class="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Last Name</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400"><i class="fa-solid fa-user"></i></span>
+                                    <input type="text" name="last_name" placeholder="Last Name" class="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Email <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400"><i class="fa-solid fa-envelope"></i></span>
+                                    <input type="email" name="email" required placeholder="Your Email" class="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Whatsapp Number <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400"><i class="fa-solid fa-phone"></i></span>
+                                    <input type="text" name="phone" required placeholder="62XXXXXXXXXXX" class="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Institution <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400"><i class="fa-solid fa-building"></i></span>
+                                <input type="text" name="institution" required placeholder="University or Company" class="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Participant Type <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <select name="participant" required class="w-full pl-4 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition appearance-none cursor-pointer">
+                                        <option value="" disabled selected>Please Select Option</option>
+                                        <option value="Presenter">Presenter</option>
+                                        <option value="Non Presenter">Non Presenter</option>
+                                    </select>
+                                    <span class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-500"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Nationality <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <select name="nationality" required class="w-full pl-4 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition appearance-none cursor-pointer">
+                                        <option value="" disabled selected>Please Select Nationality</option>
+                                        <option value="Indonesian">Indonesian</option>
+                                        <option value="Non Indonesian">Non Indonesian</option>
+                                    </select>
+                                    <span class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-500"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-8 border-b border-gray-100 pb-8">
+                            <label class="block text-gray-700 font-semibold mb-2">Country <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400"><i class="fa-solid fa-flag"></i></span>
+                                <input type="text" name="country" required placeholder="Your Country" class="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition">
+                            </div>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-gray-900 mb-8 pb-4 border-b border-gray-100 flex items-center gap-3">
+                            <i class="fa-solid fa-book-open text-amber-500"></i> Event Details
+                        </h3>
+
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Sub-Topic <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <select name="sub_topic" required class="w-full pl-4 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition appearance-none cursor-pointer">
+                                    <option value="" disabled selected>Please Select Option</option>
+                                    <option value="Advanced and New Materials">Advanced and New Materials</option>
+                                    <option value="Biotechnology and Bioprocess Engineering">Biotechnology and Bioprocess Engineering</option>
+                                    <option value="Environmental Science and Technology">Environmental Science and Technology</option>
+                                    <option value="Renewable and Energy Conversion">Renewable and Energy Conversion</option>
+                                    <option value="Thermodynamics and Separation Process">Thermodynamics and Separation Process</option>
+                                    <option value="Chemical Reaction Engineering and Catalysis">Chemical Reaction Engineering and Catalysis</option>
+                                    <option value="Food and Pharmaceutical Technology">Food and Pharmaceutical Technology</option>
+                                    <option value="Chemical Industrial Safety and Management">Chemical Industrial Safety and Management</option>
+                                    <option value="Process Systems Engineering">Process Systems Engineering</option>
+                                    <option value="Chemical Engineering Education">Chemical Engineering Education</option>
+                                </select>
+                                <span class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-500"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 border-b border-gray-100 pb-8">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Presence <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <select name="presence" required class="w-full pl-4 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition appearance-none cursor-pointer">
+                                        <option value="" disabled selected>Please Select Option</option>
+                                        <option value="Online">Online</option>
+                                        <option value="Offline">Offline</option>
+                                    </select>
+                                    <span class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-500"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Information Source <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <select name="information_source" required class="w-full pl-4 pr-10 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-lab-500 focus:border-lab-500 outline-none transition appearance-none cursor-pointer">
+                                        <option value="" disabled selected>Please Select Option</option>
+                                        <option value="Instagram">Instagram</option>
+                                        <option value="Facebook">Facebook</option>
+                                        <option value="Marketing Email">Marketing Email</option>
+                                        <option value="University Website">University Website</option>
+                                    </select>
+                                    <span class="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none text-gray-500"><i class="fa-solid fa-chevron-down text-sm"></i></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-gray-900 mb-8 pb-4 flex items-center gap-3">
+                            <i class="fa-solid fa-file-arrow-up text-purple-500"></i> Upload Files
+                        </h3>
+
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Payment Proof (JPG, PNG, PDF) <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <input type="file" id="payment-input" name="payment" accept=".jpg,.jpeg,.png,.pdf" required class="hidden" onchange="handleFileSelect(this, 'payment-preview')">
+                                
+                                <label for="payment-input" id="payment-preview-empty" 
+                                    class="w-full flex items-center gap-3 px-4 py-4 bg-gray-50 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:bg-gray-100 hover:border-lab-300 transition group text-gray-500"
+                                    ondragover="handleDragOver(event, this)" 
+                                    ondragleave="handleDragLeave(event, this)" 
+                                    ondrop="handleDrop(event, this, 'payment-input', 'payment-preview')">
+                                    <div class="w-10 h-10 bg-white shadow-sm rounded-full flex items-center justify-center text-lab-500 group-hover:scale-110 transition-transform shrink-0"><i class="fa-solid fa-cloud-arrow-up pointer-events-none"></i></div>
+                                    <div class="flex flex-col pointer-events-none">
+                                        <span class="font-bold text-gray-700">Click or drag file to upload</span>
+                                        <span class="text-xs">JPG, PNG, or PDF max 5MB</span>
+                                    </div>
+                                </label>
+
+                                <div id="payment-preview-filled" class="hidden w-full flex items-center justify-between px-4 py-3 bg-green-50 border border-green-200 rounded-xl shadow-sm">
+                                    <div class="flex items-center gap-3 overflow-hidden">
+                                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm text-green-500 shrink-0"><i class="fa-solid fa-file-circle-check text-lg"></i></div>
+                                        <div class="flex flex-col min-w-0 pr-2">
+                                            <span id="payment-preview-filename" class="font-bold text-sm text-gray-900 truncate">filename.pdf</span>
+                                            <span id="payment-preview-filesize" class="text-xs text-gray-500">1.2 MB</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="clearFile('payment-input', 'payment-preview')" class="w-8 h-8 flex items-center justify-center rounded-full bg-red-100 text-red-500 hover:bg-red-500 hover:text-white transition shrink-0" title="Remove file">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-10">
+                            <label class="block text-gray-700 font-semibold mb-2">Abstract (PDF, DOC, DOCX) <span class="text-red-500">*</span></label>
+                            <p class="text-sm text-gray-500 mb-3 italic">Note: For non-Presenter participants, you may upload your transfer proof in this slot as well.</p>
+                            <div class="relative">
+                                <input type="file" id="abstract-input" name="abstract" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required class="hidden" onchange="handleFileSelect(this, 'abstract-preview')">
+                                
+                                <label for="abstract-input" id="abstract-preview-empty" 
+                                    class="w-full flex items-center gap-3 px-4 py-4 bg-gray-50 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:bg-gray-100 hover:border-lab-300 transition group text-gray-500"
+                                    ondragover="handleDragOver(event, this)" 
+                                    ondragleave="handleDragLeave(event, this)" 
+                                    ondrop="handleDrop(event, this, 'abstract-input', 'abstract-preview')">
+                                    <div class="w-10 h-10 bg-white shadow-sm rounded-full flex items-center justify-center text-lab-500 group-hover:scale-110 transition-transform shrink-0"><i class="fa-solid fa-cloud-arrow-up pointer-events-none"></i></div>
+                                    <div class="flex flex-col pointer-events-none">
+                                        <span class="font-bold text-gray-700">Click or drag file to upload</span>
+                                        <span class="text-xs">PDF, DOC, DOCX</span>
+                                    </div>
+                                </label>
+
+                                <div id="abstract-preview-filled" class="hidden w-full flex items-center justify-between px-4 py-3 bg-green-50 border border-green-200 rounded-xl shadow-sm">
+                                    <div class="flex items-center gap-3 overflow-hidden">
+                                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm text-green-500 shrink-0"><i class="fa-solid fa-file-circle-check text-lg"></i></div>
+                                        <div class="flex flex-col min-w-0 pr-2">
+                                            <span id="abstract-preview-filename" class="font-bold text-sm text-gray-900 truncate">filename.pdf</span>
+                                            <span id="abstract-preview-filesize" class="text-xs text-gray-500">1.2 MB</span>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="clearFile('abstract-input', 'abstract-preview')" class="w-8 h-8 flex items-center justify-center rounded-full bg-red-100 text-red-500 hover:bg-red-500 hover:text-white transition shrink-0" title="Remove file">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dummy Captcha -->
+                        <div class="border border-gray-200 rounded-xl p-4 bg-gray-50 w-full sm:w-fit flex items-center gap-4 shadow-sm mb-10">
+                            <input type="checkbox" id="captcha" required class="w-6 h-6 text-lab-600 rounded border-gray-300 focus:ring-lab-500 cursor-pointer appearance-none checked:bg-lab-600 checked:border-transparent relative after:content-[''] after:absolute after:hidden checked:after:block after:left-[8px] after:top-[4px] after:w-[6px] after:h-[12px] after:border-solid after:border-white after:border-r-2 after:border-b-2 after:rotate-45" style="border: 1px solid #d1d5db;">
+                            <label for="captcha" class="text-gray-700 font-semibold cursor-pointer select-none">Saya bukan robot</label>
+                            <div class="flex flex-col items-center ml-auto sm:ml-8 border-l border-gray-200 pl-4">
+                                <img src="https://www.gstatic.com/recaptcha/api2/logo_48.png" alt="captcha" class="w-8 opacity-80 mb-1">
+                                <span class="text-[9px] text-gray-400 font-medium tracking-wide">reCAPTCHA</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="btn-submit" class="w-full bg-lab-600 hover:bg-lab-700 text-white font-bold py-4 px-8 rounded-xl shadow-lg shadow-lab-500/30 transition transform hover:-translate-y-1 text-lg flex justify-center items-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Submit Registration
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Payment Info -->
+                <div class="w-full lg:w-1/3">
+                    <div class="bg-white border border-gray-200 rounded-2xl shadow-sm p-8 sticky top-24">
+                        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
+                            <div class="w-10 h-10 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-wallet text-lg"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-900">Payment Information</h3>
+                        </div>
+                        
+                        <div class="space-y-5">
+                            <div>
+                                <p class="text-gray-500 text-xs font-semibold uppercase tracking-wider mb-1">Bank</p>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-lg font-bold text-gray-800">Mandiri</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 relative group transition hover:border-amber-200">
+                                <p class="text-gray-500 text-xs font-semibold uppercase tracking-wider mb-1">Account Number</p>
+                                <div class="flex justify-between items-center relative">
+                                    <p id="accNumber" class="text-xl font-mono font-bold text-gray-900 tracking-wider">1080027937516</p>
+                                    <button type="button" onclick="copyToClipboard('accNumber', this)" class="text-gray-400 hover:text-amber-500 transition-colors focus:outline-none" title="Copy">
+                                        <i class="fa-regular fa-copy text-lg"></i>
+                                    </button>
+                                </div>
+                                <span class="tooltip-text absolute right-12 top-1/2 -translate-y-1/2 opacity-0 bg-gray-800 text-white text-xs px-2 py-1 rounded transition-opacity duration-200 pointer-events-none">Copied!</span>
+                            </div>
+
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 relative group transition hover:border-amber-200">
+                                <p class="text-gray-500 text-xs font-semibold uppercase tracking-wider mb-1">Account Name</p>
+                                <div class="flex justify-between items-center relative">
+                                    <p id="accName" class="text-base font-bold text-gray-900">Revasha Fitricia</p>
+                                    <button type="button" onclick="copyToClipboard('accName', this)" class="text-gray-400 hover:text-amber-500 transition-colors focus:outline-none" title="Copy">
+                                        <i class="fa-regular fa-copy text-lg"></i>
+                                    </button>
+                                </div>
+                                <span class="tooltip-text absolute right-12 top-1/2 -translate-y-1/2 opacity-0 bg-gray-800 text-white text-xs px-2 py-1 rounded transition-opacity duration-200 pointer-events-none">Copied!</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-gray-100 bg-amber-50 rounded-xl p-4 border border-amber-100/50">
+                            <p class="text-xs font-bold text-amber-800 uppercase tracking-widest mb-1 flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> Important Note</p>
+                            <p class="text-sm font-medium text-amber-900 mt-2">
+                                For Transfer News please include:<br>
+                                <span class="font-bold font-mono bg-white px-2 py-1 rounded border border-amber-200 inline-block mt-2 text-sm shadow-sm text-gray-800">CATAChE_[Name of Presenter]</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-8 text-center text-sm mt-12">
+        &copy; 2025 MATESE Laboratory. All rights reserved.
+    </footer>
+
+    <!-- Form Submission JS -->
+    <script>
+        document.getElementById('submissionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('btn-submit');
+            const originalContent = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-80', 'cursor-not-allowed');
+            
+            try {
+                const formData = new FormData(this);
+                const response = await fetch('api.php?action=submit_registration', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    document.getElementById('form-container').style.display = 'none';
+                    document.querySelector('.header-title-section').style.display = 'none'; // hide title
+                    document.getElementById('success-screen').classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    alert('Submission Failed: ' + (result.message || 'Please try again.'));
+                    resetBtn();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Network error. Please try again.');
+                resetBtn();
+            }
+
+            function resetBtn() {
+                submitBtn.innerHTML = originalContent;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-80', 'cursor-not-allowed');
+            }
+        });
+
+        function handleFileSelect(input, prefix) {
+            const emptyDiv = document.getElementById(prefix + '-empty');
+            const filledDiv = document.getElementById(prefix + '-filled');
+            const nameSpan = document.getElementById(prefix + '-filename');
+            const sizeSpan = document.getElementById(prefix + '-filesize');
+
+            if (input.files && input.files.length > 0) {
+                const file = input.files[0];
+                nameSpan.textContent = file.name;
+                
+                let size = file.size / 1024; // KB
+                if (size > 1024) {
+                    size = (size / 1024).toFixed(2) + ' MB';
+                } else {
+                    size = size.toFixed(0) + ' KB';
+                }
+                sizeSpan.textContent = size;
+
+                emptyDiv.classList.add('hidden');
+                filledDiv.classList.remove('hidden');
+            } else {
+                clearFile(input.id, prefix);
+            }
+        }
+
+        function clearFile(inputId, prefix) {
+            const input = document.getElementById(inputId);
+            input.value = ''; // clears the file
+
+            const emptyDiv = document.getElementById(prefix + '-empty');
+            const filledDiv = document.getElementById(prefix + '-filled');
+
+            emptyDiv.classList.remove('hidden');
+            filledDiv.classList.add('hidden');
+        }
+
+        window.addEventListener("dragover", function(e) {
+            e.preventDefault();
+        }, false);
+        window.addEventListener("drop", function(e) {
+            e.preventDefault();
+        }, false);
+
+        function handleDragOver(e, element) {
+            e.preventDefault();
+            e.stopPropagation();
+            element.classList.add('border-lab-500', 'bg-blue-50', 'scale-[1.02]');
+        }
+
+        function handleDragLeave(e, element) {
+            e.preventDefault();
+            e.stopPropagation();
+            element.classList.remove('border-lab-500', 'bg-blue-50', 'scale-[1.02]');
+        }
+
+        function handleDrop(e, element, inputId, prefix) {
+            e.preventDefault();
+            e.stopPropagation();
+            element.classList.remove('border-lab-500', 'bg-blue-50', 'scale-[1.02]');
+            
+            const files = e.dataTransfer.files;
+            if (files && files.length > 0) {
+                const input = document.getElementById(inputId);
+                const file = files[0];
+                
+                // Simple validation based on accept attribute
+                if (input.accept) {
+                    const accept = input.accept.split(',').map(ext => ext.trim().toLowerCase());
+                    const fileName = file.name.toLowerCase();
+                    const isValid = accept.some(ext => fileName.endsWith(ext));
+                    
+                    if (!isValid) {
+                        alert('Format file tidak didukung. Silakan unggah format: ' + input.accept);
+                        return;
+                    }
+                }
+                
+                // Set input files using DataTransfer
+                try {
+                    const dt = new DataTransfer();
+                    dt.items.add(file);
+                    input.files = dt.files;
+                } catch (err) {
+                    // Fallback
+                    input.files = files;
+                }
+                
+                handleFileSelect(input, prefix);
+            }
+        }
+
+        function copyToClipboard(elementId, btnNode) {
+            const textToCopy = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const icon = btnNode.querySelector('i');
+                const tooltip = btnNode.parentElement.nextElementSibling;
+                
+                // Change icon
+                icon.classList.remove('fa-copy', 'fa-regular');
+                icon.classList.add('fa-check', 'fa-solid', 'text-green-500');
+                
+                // Show tooltip
+                tooltip.classList.remove('opacity-0');
+                
+                setTimeout(() => {
+                    icon.classList.remove('fa-check', 'fa-solid', 'text-green-500');
+                    icon.classList.add('fa-copy', 'fa-regular');
+                    tooltip.classList.add('opacity-0');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text', err);
+            });
+        }
+    </script>
+</body>
 </html>

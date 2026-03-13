@@ -42,7 +42,19 @@
                 <div class="h-1.5 w-24 bg-amber-500 mt-4 rounded-full"></div>
             </div>
 
-            <p class="text-gray-600 mb-8 text-lg">
+            <!-- Success Screen (Hidden by default) -->
+            <div id="success-screen" class="hidden text-center py-20 px-6 bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 mt-8 mb-16">
+                <div class="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-green-200">
+                    <i class="fa-solid fa-check text-5xl text-white"></i>
+                </div>
+                <h3 class="text-3xl font-bold text-gray-900 mb-4 tracking-tight">Submission Successful!</h3>
+                <p class="text-gray-500 text-lg mb-10 max-w-lg mx-auto leading-relaxed">Thank you for submitting your publication data. Your record has been successfully stored on our server.</p>
+                <a href="./" class="px-10 py-4 bg-lab-600 hover:bg-lab-700 text-white font-bold rounded-xl shadow-md transition-all inline-block hover:-translate-y-1 hover:shadow-lg">
+                    Return to Home
+                </a>
+            </div>
+
+            <p id="form-subtitle" class="text-gray-600 mb-8 text-lg">
                 Dear MATESE Participant, Please choose one of publication output for your paper.
             </p>
 
@@ -171,17 +183,20 @@
                 const result = await res.json();
 
                 if (result.status === 'success') {
-                    showToast("Paper berhasil disubmit!");
-                    document.getElementById('academic-form').reset(); // Kosongkan form
+                    document.getElementById('academic-form').classList.add('hidden');
+                    document.getElementById('form-subtitle').classList.add('hidden');
+                    document.getElementById('success-screen').classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                 } else {
                     showToast("Gagal: " + result.message);
+                    btn.disabled = false;
+                    btn.innerText = originalText;
+                    btn.classList.remove('opacity-70');
                 }
 
             } catch (error) {
                 console.error(error);
                 showToast("Terjadi kesalahan koneksi");
-            } finally {
-                // Kembalikan tombol seperti semula
                 btn.disabled = false;
                 btn.innerText = originalText;
                 btn.classList.remove('opacity-70');

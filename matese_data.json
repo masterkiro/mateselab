@@ -27,5 +27,32 @@
             "url": "uploads\/1769069918_1768925861_Screenshot 2025-11-13 061615.png"
         }
     ],
-    "submissions": []
+    "submissions": [
+        {
+            "id": 1773358904,
+            "name": "citra cantik",
+            "institution": "harvard",
+            "title": "laper",
+            "output": "Indonesian Journal of Chemistry",
+            "date": "2026-03-13 06:41:44"
+        },
+        {
+            "id": 1773359069,
+            "first_name": "citra cantik",
+            "last_name": "upn jaya",
+            "email": "pencariberkah@gmail.com",
+            "phone": "08123",
+            "institution": "oxford",
+            "participant": "Presenter",
+            "nationality": "Indonesian",
+            "country": "amerika",
+            "sub_topic": "Chemical Reaction Engineering and Catalysis",
+            "presence": "Offline",
+            "information_source": "Facebook",
+            "payment_file": "",
+            "abstract_file": "uploads\/1773359069_SURAT PENGANTAR KE PEMBIMBING 2025 2026_genap-signed.pdf",
+            "date": "2026-03-13 06:44:29"
+        }
+    ],
+    "trash_submissions": []
 }

@@ -1,4 +1,7 @@
 <?php
+// Atur zona waktu ke Asia/Jakarta
+date_default_timezone_set('Asia/Jakarta');
+
 // FILE: api.php
 // Fungsi: Backend untuk menangani Database JSON dan Upload File
 
@@ -245,17 +248,77 @@ if ($action === 'submit_registration' && $_SERVER['REQUEST_METHOD'] === 'POST') 
     exit;
 }
 
+// --- API MANAGE SUBMISSIONS (TRASH / RESTORE / DELETE) ---
+if ($action === 'manage_submissions' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_SESSION['admin_logged_in'])) {
+        http_response_code(403);
+        echo json_encode(['status' => 'error', 'message' => 'Unauthorized']);
+        exit;
+    }
+    
+    $currentData = json_decode(file_get_contents($dataFile), true);
+    $input = json_decode(file_get_contents('php://input'), true);
+    
+    if (!$input || empty($input['ids'])) {
+        echo json_encode(['status' => 'error', 'message' => 'No ids provided']);
+        exit;
+    }
+
+    $action_type = $input['action_type']; // 'trash', 'restore', 'delete_permanent'
+    $ids = $input['ids'];
+
+    if (!isset($currentData['submissions'])) $currentData['submissions'] = [];
+    if (!isset($currentData['trash_submissions'])) $currentData['trash_submissions'] = [];
+
+    if ($action_type === 'trash') {
+        foreach ($currentData['submissions'] as $k => $sub) {
+            if (in_array((string)$sub['id'], array_map('strval', $ids))) {
+                $currentData['trash_submissions'][] = $sub;
+                unset($currentData['submissions'][$k]);
+            }
+        }
+        $currentData['submissions'] = array_values($currentData['submissions']);
+    } elseif ($action_type === 'restore') {
+        foreach ($currentData['trash_submissions'] as $k => $sub) {
+            if (in_array((string)$sub['id'], array_map('strval', $ids))) {
+                $currentData['submissions'][] = $sub;
+                unset($currentData['trash_submissions'][$k]);
+            }
+        }
+        $currentData['trash_submissions'] = array_values($currentData['trash_submissions']);
+    } elseif ($action_type === 'delete_permanent') {
+        foreach ($currentData['trash_submissions'] as $k => $sub) {
+            if (in_array((string)$sub['id'], array_map('strval', $ids))) {
+                if (!empty($sub['payment_file']) && file_exists($sub['payment_file'])) unlink($sub['payment_file']);
+                if (!empty($sub['abstract_file']) && file_exists($sub['abstract_file'])) unlink($sub['abstract_file']);
+                unset($currentData['trash_submissions'][$k]);
+            }
+        }
+        $currentData['trash_submissions'] = array_values($currentData['trash_submissions']);
+    }
+
+    if (file_put_contents($dataFile, json_encode($currentData, JSON_PRETTY_PRINT))) {
+        echo json_encode(['status' => 'success']);
+    } else {
+        echo json_encode(['status' => 'error', 'message' => 'Gagal mengubah data']);
+    }
+    exit;
+}
+
 // --- API GET SUBMISSIONS ---
 if ($action === 'get_submissions') {
     $currentData = json_decode(file_get_contents($dataFile), true);
     $submissions = isset($currentData['submissions']) ? $currentData['submissions'] : [];
+    $trash_submissions = isset($currentData['trash_submissions']) ? $currentData['trash_submissions'] : [];
     
     // Reverse to show newest first
     $submissions = array_reverse($submissions);
+    $trash_submissions = array_reverse($trash_submissions);
     
     echo json_encode([
         'status' => 'success',
-        'submissions' => $submissions
+        'submissions' => $submissions,
+        'trash_submissions' => $trash_submissions
     ]);
     exit;
 }

@@ -7,6 +7,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
     
     <script>
         tailwind.config = {
@@ -256,16 +259,19 @@
                     <h2 class="text-2xl font-bold text-gray-900">Admin Panel</h2>
                     <p class="text-gray-500 text-sm">Manage website content: Publications & Gallery.</p>
                 </div>
-                <div class="flex items-center gap-4">
-                    <div class="flex bg-gray-100 p-1 rounded-lg">
+                <div class="flex flex-col md:flex-row items-start md:items-center gap-4 w-full md:w-auto">
+                    <div class="flex w-full md:w-auto bg-gray-100 p-1 rounded-lg overflow-x-auto overflow-y-hidden whitespace-nowrap">
                         <button onclick="switchAdminTab('publications')" id="tab-btn-pub" class="px-6 py-2 rounded-md text-sm font-bold shadow-sm bg-white text-lab-700 transition">
                             <i class="fa-solid fa-book mr-2"></i> Publication
                         </button>
                         <button onclick="switchAdminTab('gallery')" id="tab-btn-gal" class="px-6 py-2 rounded-md text-sm font-bold text-gray-500 hover:text-gray-700 transition">
                             <i class="fa-solid fa-images mr-2"></i> Gallery
                         </button>
+                        <button onclick="switchAdminTab('submissions')" id="tab-btn-sub" class="px-6 py-2 rounded-md text-sm font-bold text-gray-500 hover:text-gray-700 transition">
+                            <i class="fa-solid fa-users mr-2"></i> Submissions
+                        </button>
                     </div>
-                    <button onclick="logout()" class="px-4 py-2 text-sm font-medium bg-red-600 text-white rounded-lg hover:bg-red-700 transition">
+                    <button onclick="logout()" class="w-full md:w-auto px-4 py-2 text-sm font-medium bg-red-600 text-white rounded-lg hover:bg-red-700 transition shrink-0 flex justify-center items-center">
                         <i class="fa-solid fa-sign-out-alt mr-2"></i>Logout
                     </button>
                 </div>
@@ -369,6 +375,139 @@
                 </div>
             </div>
 
+            <!-- TAB: SUBMISSIONS -->
+            <div id="admin-submissions" class="hidden w-full">
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-4 md:p-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 pb-4 border-b border-gray-100 gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900" id="view-title-label">Submissions Overview</h3>
+                            <p class="text-sm text-gray-500">View submitted registration and publication forms.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 w-full md:w-auto">
+                            <!-- ACTION BUTTONS -->
+                            <div id="active-action-btns" class="hidden flex gap-2 w-full md:w-auto">
+                                <button onclick="manageSelected('trash')" class="flex-1 md:flex-none justify-center bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition flex items-center gap-2">
+                                    <i class="fa-solid fa-trash"></i> Move to Trash
+                                </button>
+                            </div>
+                            <div id="trash-action-btns" class="hidden flex gap-2 w-full md:w-auto">
+                                <button onclick="manageSelected('restore')" class="flex-1 md:flex-none justify-center bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition flex items-center gap-2">
+                                    <i class="fa-solid fa-rotate-left"></i> Restore
+                                </button>
+                                <button onclick="manageSelected('delete_permanent')" class="flex-1 md:flex-none justify-center bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition flex items-center gap-2">
+                                    <i class="fa-solid fa-ban"></i> Delete
+                                </button>
+                            </div>
+
+                            <button onclick="toggleTrashView()" id="btn-toggle-trash" class="flex-1 md:flex-none justify-center bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-trash-can"></i> <span id="trash-btn-text">Trash</span>
+                            </button>
+                            <button onclick="loadAdminSubmissions()" class="flex-1 md:flex-none justify-center bg-lab-600 hover:bg-lab-700 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-refresh"></i> Refresh
+                            </button>
+                            <button onclick="downloadAllAsZip()" class="flex-1 md:flex-none justify-center bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-lg shadow-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-file-zipper"></i> ZIP All
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- REGISTRATION DATA -->
+                    <div class="flex flex-col md:flex-row justify-between md:items-center mt-6 mb-4 gap-4">
+                        <div class="flex flex-col">
+                            <h4 class="text-lg font-bold text-gray-800 flex items-center gap-2"><i class="fa-solid fa-id-card text-purple-500"></i> Registration Data</h4>
+                            <span class="text-xs text-gray-500 mt-1">Total: <span id="reg-total-count" class="font-bold text-gray-700">0</span> data</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-2 w-full md:w-auto">
+                            <div class="flex gap-2 w-full md:w-auto">
+                                <select id="reg-limit" onchange="changeRegPage(1)" class="w-20 border border-gray-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-purple-500 p-2">
+                                    <option value="5">5</option>
+                                    <option value="10" selected>10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="1000000">All</option>
+                                </select>
+                                <div class="relative flex-1 md:w-48">
+                                    <i class="fa-solid fa-search absolute left-3 top-2.5 text-gray-400 text-sm"></i>
+                                    <input type="text" id="search-reg" placeholder="Search..." onkeyup="filterRegData()" class="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-purple-500 transition">
+                                </div>
+                            </div>
+                            <button onclick="exportRegToXLSX()" class="w-full md:w-auto justify-center bg-green-600 hover:bg-green-700 text-white text-sm font-bold py-2 px-4 rounded-lg shadow-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-file-excel"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto border border-gray-100 rounded-xl mb-4">
+                        <table class="w-full text-left border-collapse whitespace-nowrap">
+                            <thead class="bg-gray-50 border-b border-gray-200 text-xs uppercase text-gray-500 font-semibold">
+                                <tr>
+                                    <th class="p-4 w-10"><input type="checkbox" onclick="toggleAllSubChecks(this, 'reg')"></th>
+                                    <th class="p-4">Participant</th>
+                                    <th class="p-4">Type</th>
+                                    <th class="p-4">Institution</th>
+                                    <th class="p-4">Sub Topic</th>
+                                    <th class="p-4">Date</th>
+                                    <th class="p-4 text-center">Files</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-submissions-reg" class="text-sm divide-y divide-gray-100">
+                                <tr><td colspan="7" class="p-4 text-center text-gray-500 italic">Click refresh to load submissions.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-between items-center text-sm mb-8 px-2">
+                        <span class="text-gray-500" id="reg-page-info">Showing 0 of 0</span>
+                        <div class="flex gap-1" id="reg-pagination"></div>
+                    </div>
+
+                    <!-- PUBLICATION DATA -->
+                    <div class="flex flex-col md:flex-row justify-between md:items-center mt-8 mb-4 gap-4 border-t pt-8 border-gray-100">
+                        <div class="flex flex-col">
+                            <h4 class="text-lg font-bold text-gray-800 flex items-center gap-2"><i class="fa-solid fa-file-contract text-blue-500"></i> Publication Form Data</h4>
+                            <span class="text-xs text-gray-500 mt-1">Total: <span id="pub-total-count" class="font-bold text-gray-700">0</span> data</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row gap-2 w-full md:w-auto">
+                            <div class="flex gap-2 w-full md:w-auto">
+                                <select id="pub-limit" onchange="changePubPage(1)" class="w-20 border border-gray-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500 p-2">
+                                    <option value="5">5</option>
+                                    <option value="10" selected>10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="1000000">All</option>
+                                </select>
+                                <div class="relative flex-1 md:w-48">
+                                    <i class="fa-solid fa-search absolute left-3 top-2.5 text-gray-400 text-sm"></i>
+                                    <input type="text" id="search-pub" placeholder="Search..." onkeyup="filterPubData()" class="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500 transition">
+                                </div>
+                            </div>
+                            <button onclick="exportPubToXLSX()" class="w-full md:w-auto justify-center bg-green-600 hover:bg-green-700 text-white text-sm font-bold py-2 px-4 rounded-lg shadow-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-file-excel"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto border border-gray-100 rounded-xl mb-4">
+                        <table class="w-full text-left border-collapse whitespace-nowrap">
+                            <thead class="bg-gray-50 border-b border-gray-200 text-xs uppercase text-gray-500 font-semibold">
+                                <tr>
+                                    <th class="p-4 w-10"><input type="checkbox" onclick="toggleAllSubChecks(this, 'pub')"></th>
+                                    <th class="p-4">Name</th>
+                                    <th class="p-4">Institution</th>
+                                    <th class="p-4">Title of Article</th>
+                                    <th class="p-4">Output</th>
+                                    <th class="p-4">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-submissions-pub" class="text-sm divide-y divide-gray-100">
+                                <tr><td colspan="6" class="p-4 text-center text-gray-500 italic">Click refresh to load publications.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-between items-center text-sm px-2">
+                        <span class="text-gray-500" id="pub-page-info">Showing 0 of 0</span>
+                        <div class="flex gap-1" id="pub-pagination"></div>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
     </main>
@@ -380,7 +519,7 @@
     </footer>
 
     <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
-        <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md mx-4">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md mx-4 relative">
             <div class="text-center mb-6">
                 <div class="w-16 h-16 bg-lab-600 rounded-full flex items-center justify-center text-white mx-auto mb-4">
                     <i class="fa-solid fa-lock text-2xl"></i>
@@ -407,7 +546,36 @@
         </div>
     </div>
 
-    <div id="toast" class="fixed bottom-5 right-5 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+    <!-- Dialog Modal -->
+    <div id="dialog-modal" class="hidden fixed inset-0 bg-black/50 z-[60] flex items-center justify-center backdrop-blur-sm transition-opacity opacity-0 duration-300">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full mx-4 transform scale-95 transition-transform duration-300 overflow-hidden">
+            <div class="p-6">
+                <div id="dialog-icon-container" class="w-12 h-12 rounded-full flex items-center justify-center mb-4 mx-auto">
+                    <i id="dialog-icon" class="text-2xl"></i>
+                </div>
+                <h3 id="dialog-title" class="text-xl font-bold text-center text-gray-900 mb-2"></h3>
+                <p id="dialog-message" class="text-gray-500 text-center text-sm mb-6"></p>
+                
+                <div class="flex gap-3 justify-center">
+                    <button id="dialog-btn-cancel" class="px-4 py-2 text-sm font-semibold text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors w-full">Batal</button>
+                    <button id="dialog-btn-confirm" class="px-4 py-2 text-sm font-semibold text-white rounded-lg transition-colors w-full">Konfirmasi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Gallery Modal -->
+    <div id="image-modal" class="hidden fixed inset-0 bg-black/90 z-[70] flex items-center justify-center p-4 transition-opacity opacity-0 duration-300 backdrop-blur-sm" onclick="closeImageModal()">
+        <button class="absolute top-4 right-4 md:top-8 md:right-8 text-white/70 hover:text-white text-4xl focus:outline-none transition-colors" onclick="closeImageModal()">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="relative max-w-5xl w-full flex flex-col items-center gap-4 transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()" id="image-modal-content">
+            <img id="image-modal-img" src="" alt="Gallery Image" class="max-h-[85vh] w-auto rounded-lg shadow-2xl object-contain">
+            <p id="image-modal-title" class="text-white text-lg font-medium text-center"></p>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 right-5 transform translate-y-20 opacity-0 transition-all duration-300 z-[80]">
         <div class="bg-gray-900 text-white px-6 py-3 rounded-lg shadow-2xl flex items-center gap-3">
             <i class="fa-solid fa-circle-check text-green-400"></i>
             <span id="toast-message">Success</span>
@@ -519,23 +687,32 @@
         function switchAdminTab(tabName) {
             const pubTab = document.getElementById('admin-publications');
             const galTab = document.getElementById('admin-gallery');
+            const subTab = document.getElementById('admin-submissions');
+            
             const btnPub = document.getElementById('tab-btn-pub');
             const btnGal = document.getElementById('tab-btn-gal');
+            const btnSub = document.getElementById('tab-btn-sub');
+
+            // Reset all
+            [pubTab, galTab, subTab].forEach(el => el.classList.add('hidden'));
+            [btnPub, btnGal, btnSub].forEach(btn => {
+                btn.classList.remove('bg-white', 'text-lab-700', 'shadow-sm');
+                btn.classList.add('text-gray-500');
+            });
 
             if(tabName === 'publications') {
                 pubTab.classList.remove('hidden');
-                galTab.classList.add('hidden');
                 btnPub.classList.add('bg-white', 'text-lab-700', 'shadow-sm');
                 btnPub.classList.remove('text-gray-500');
-                btnGal.classList.remove('bg-white', 'text-lab-700', 'shadow-sm');
-                btnGal.classList.add('text-gray-500');
-            } else {
-                pubTab.classList.add('hidden');
+            } else if (tabName === 'gallery') {
                 galTab.classList.remove('hidden');
                 btnGal.classList.add('bg-white', 'text-lab-700', 'shadow-sm');
                 btnGal.classList.remove('text-gray-500');
-                btnPub.classList.remove('bg-white', 'text-lab-700', 'shadow-sm');
-                btnPub.classList.add('text-gray-500');
+            } else if (tabName === 'submissions') {
+                subTab.classList.remove('hidden');
+                btnSub.classList.add('bg-white', 'text-lab-700', 'shadow-sm');
+                btnSub.classList.remove('text-gray-500');
+                loadAdminSubmissions(); // Auto load saat tab dibuka
             }
         }
 
@@ -702,15 +879,58 @@
         function renderGallery() {
             const container = document.getElementById('gallery-list');
             container.innerHTML = '';
-            galleryItems.forEach(item => {
+            galleryItems.forEach((item, index) => {
                 container.innerHTML += `
-                    <div class="relative group overflow-hidden rounded-xl shadow-md cursor-pointer h-64 bg-gray-200">
+                    <div class="relative group overflow-hidden rounded-xl shadow-md cursor-pointer h-64 bg-gray-200" onclick="openImageModal(${index})">
                         <img src="${item.url}" alt="${item.title}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
                         <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
                             <p class="text-white font-bold">${item.title}</p>
                         </div>
                     </div>`;
             });
+        }
+
+        function openImageModal(index) {
+            const item = galleryItems[index];
+            if (!item) return;
+
+            const modal = document.getElementById('image-modal');
+            const img = document.getElementById('image-modal-img');
+            const title = document.getElementById('image-modal-title');
+            const content = document.getElementById('image-modal-content');
+            
+            img.src = item.url;
+            title.textContent = item.title;
+            
+            modal.classList.remove('hidden');
+            // Trigger reflow for transition
+            void modal.offsetWidth;
+            
+            modal.classList.remove('opacity-0');
+            modal.classList.add('opacity-100');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+            
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('image-modal');
+            const content = document.getElementById('image-modal-content');
+            
+            modal.classList.remove('opacity-100');
+            modal.classList.add('opacity-0');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            
+            // Allow body scroll again
+            document.body.style.overflow = '';
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('image-modal-img').src = '';
+            }, 300);
         }
 
         function renderAdminGalleryGrid() {
@@ -740,6 +960,388 @@
             }
         }
 
+        // --- SUBMISSIONS FUNCTIONS ---
+        window.recentRegData = [];
+        window.recentPubData = [];
+        
+        // Trash Management
+        let isTrashView = false;
+        let rawActiveSubmissions = { reg: [], pub: [] };
+        let rawTrashSubmissions = { reg: [], pub: [] };
+        
+        let filteredRegData = [];
+        let filteredPubData = [];
+        let regPage = 1;
+        let pubPage = 1;
+
+        async function loadAdminSubmissions() {
+            try {
+                const res = await fetch(`${API_URL}?action=get_submissions&t=${new Date().getTime()}`);
+                const data = await res.json();
+                
+                const activeItems = data.submissions || [];
+                const trashItems = data.trash_submissions || [];
+                
+                rawActiveSubmissions.reg = activeItems.filter(item => item.email !== undefined);
+                rawActiveSubmissions.pub = activeItems.filter(item => item.output !== undefined);
+                
+                rawTrashSubmissions.reg = trashItems.filter(item => item.email !== undefined);
+                rawTrashSubmissions.pub = trashItems.filter(item => item.output !== undefined);
+
+                applySubmissionView();
+                showToast('Data submissions dimuat!');
+            } catch (error) {
+                console.error(error);
+                showToast('Gagal memuat data dari server.');
+            }
+        }
+
+        function toggleTrashView() {
+            isTrashView = !isTrashView;
+            document.getElementById('trash-btn-text').textContent = isTrashView ? "View Active" : "Trash Data";
+            document.getElementById('btn-toggle-trash').classList.toggle('bg-blue-600', isTrashView);
+            document.getElementById('btn-toggle-trash').classList.toggle('hover:bg-blue-700', isTrashView);
+            document.getElementById('btn-toggle-trash').classList.toggle('bg-gray-500', !isTrashView);
+            document.getElementById('btn-toggle-trash').classList.toggle('hover:bg-gray-600', !isTrashView);
+            
+            document.getElementById('view-title-label').textContent = isTrashView ? "Trash Data" : "Submissions Overview";
+            
+            // reset search inputs
+            document.getElementById('search-reg').value = '';
+            document.getElementById('search-pub').value = '';
+            
+            applySubmissionView();
+        }
+
+        function applySubmissionView() {
+            if (isTrashView) {
+                window.recentRegData = rawTrashSubmissions.reg;
+                window.recentPubData = rawTrashSubmissions.pub;
+            } else {
+                window.recentRegData = rawActiveSubmissions.reg;
+                window.recentPubData = rawActiveSubmissions.pub;
+            }
+            
+            filteredRegData = [...window.recentRegData];
+            filteredPubData = [...window.recentPubData];
+            regPage = 1;
+            pubPage = 1;
+            
+            document.getElementById('reg-total-count').textContent = filteredRegData.length;
+            document.getElementById('pub-total-count').textContent = filteredPubData.length;
+            
+            updateRegTable();
+            updatePubTable();
+            updateSubActions();
+        }
+        
+        function toggleAllSubChecks(source, type) {
+            const checkboxes = document.querySelectorAll('.sub-check-' + type);
+            checkboxes.forEach(cb => cb.checked = source.checked);
+            updateSubActions();
+        }
+
+        function updateSubActions() {
+            const checked = document.querySelectorAll('.sub-check:checked');
+            const activeBtns = document.getElementById('active-action-btns');
+            const trashBtns = document.getElementById('trash-action-btns');
+            
+            if (checked.length > 0) {
+                if (isTrashView) {
+                    trashBtns.classList.remove('hidden');
+                    activeBtns.classList.add('hidden');
+                } else {
+                    activeBtns.classList.remove('hidden');
+                    trashBtns.classList.add('hidden');
+                }
+            } else {
+                activeBtns.classList.add('hidden');
+                trashBtns.classList.add('hidden');
+            }
+        }
+
+        async function manageSelected(actionType) {
+            const checked = Array.from(document.querySelectorAll('.sub-check:checked')).map(cb => cb.value);
+            if (checked.length === 0) {
+                await openDialog({ title: 'Peringatan', message: 'Pilih data terlebih dahulu!', type: 'alert' });
+                return;
+            }
+
+            let confirmData = {
+                'trash': { title: 'Pindah ke Trash', message: 'Pindahkan data terpilih ke Trash?', type: 'warning' },
+                'restore': { title: 'Restore Data', message: 'Kembalikan data terpilih ke Active Submissions?', type: 'warning' },
+                'delete_permanent': { title: 'Hapus Permanen', message: 'Hapus permanen data terpilih? File terkait juga akan dihapus. Ini tidak dapat dibatalkan!', type: 'danger' }
+            };
+            
+            const confirmed = await openDialog(confirmData[actionType]);
+            if(!confirmed) return;
+            
+            try {
+                const res = await fetch(`${API_URL}?action=manage_submissions`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action_type: actionType, ids: checked }),
+                });
+                const result = await res.json();
+                if (result.status === 'success') {
+                    showToast('Aksi berhasil dilakukan!');
+                    loadAdminSubmissions(); 
+                } else {
+                    showToast('Gagal: ' + result.message);
+                }
+            } catch (error) {
+                console.error(error);
+                showToast('Terjadi kesalahan koneksi.');
+            }
+        }
+
+        function updateRegTable() {
+            const limitVal = parseInt(document.getElementById('reg-limit').value);
+            const total = filteredRegData.length;
+            const limit = limitVal === 1000000 ? total : limitVal;
+            const totalPages = Math.ceil(total / limit) || 1;
+            
+            if (regPage > totalPages) regPage = totalPages;
+            if (regPage < 1) regPage = 1;
+
+            const start = (regPage - 1) * limit;
+            const end = start + limit;
+            const pageData = filteredRegData.slice(start, end);
+
+            renderRegTable(pageData);
+
+            document.getElementById('reg-page-info').textContent = `Showing ${total === 0 ? 0 : start + 1} to ${Math.min(end, total)} of ${total}`;
+            renderPagination('reg-pagination', regPage, totalPages, 'changeRegPage');
+        }
+
+        function updatePubTable() {
+            const limitVal = parseInt(document.getElementById('pub-limit').value);
+            const total = filteredPubData.length;
+            const limit = limitVal === 1000000 ? total : limitVal;
+            const totalPages = Math.ceil(total / limit) || 1;
+            
+            if (pubPage > totalPages) pubPage = totalPages;
+            if (pubPage < 1) pubPage = 1;
+
+            const start = (pubPage - 1) * limit;
+            const end = start + limit;
+            const pageData = filteredPubData.slice(start, end);
+
+            renderPubTable(pageData);
+
+            document.getElementById('pub-page-info').textContent = `Showing ${total === 0 ? 0 : start + 1} to ${Math.min(end, total)} of ${total}`;
+            renderPagination('pub-pagination', pubPage, totalPages, 'changePubPage');
+        }
+
+        function changeRegPage(page) {
+            regPage = page;
+            updateRegTable();
+        }
+
+        function changePubPage(page) {
+            pubPage = page;
+            updatePubTable();
+        }
+
+        function renderPagination(containerId, currentPage, totalPages, functionName) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            const prevBtn = `<button onclick="${functionName}(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''} class="px-2 py-1 border rounded text-xs disabled:opacity-50 flex items-center bg-white"><i class="fa-solid fa-chevron-left mr-1"></i> Prev</button>`;
+            const nextBtn = `<button onclick="${functionName}(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''} class="px-2 py-1 border rounded text-xs disabled:opacity-50 flex items-center bg-white">Next <i class="fa-solid fa-chevron-right ml-1"></i></button>`;
+            
+            let pagesHtml = '';
+            // Simple pagination (show all or around current)
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    pagesHtml += `<button onclick="${functionName}(${i})" class="px-2.5 py-1 border rounded text-xs ${i === currentPage ? 'bg-lab-600 text-white font-bold' : 'bg-white hover:bg-gray-50'}">${i}</button>`;
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    pagesHtml += `<span class="px-1 text-gray-400">...</span>`;
+                }
+            }
+            container.innerHTML = prevBtn + pagesHtml + nextBtn;
+        }
+
+        function renderRegTable(data) {
+            const containerReg = document.getElementById('admin-submissions-reg');
+            containerReg.innerHTML = '';
+            if (data.length === 0) {
+                containerReg.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-gray-500 italic">Belum ada data registration.</td></tr>';
+                return;
+            }
+            data.forEach((item, index) => {
+                let paymentLink = item.payment_file ? `<a href="${item.payment_file}" target="_blank" title="View Payment File" class="text-green-600 hover:text-green-800 mx-1"><i class="fa-solid fa-file-invoice-dollar text-lg"></i></a>` : '';
+                let abstractLink = item.abstract_file ? `<a href="${item.abstract_file}" target="_blank" title="View Abstract File" class="text-blue-600 hover:text-blue-800 mx-1"><i class="fa-solid fa-file-pdf text-lg"></i></a>` : '';
+                let partTypeColor = item.participant === 'Presenter' ? 'bg-purple-100 text-purple-700' : 'bg-gray-100 text-gray-700';
+
+                containerReg.innerHTML += `
+                    <tr class="hover:bg-gray-50 border-b border-gray-100">
+                        <td class="p-4"><input type="checkbox" class="sub-check sub-check-reg" value="${item.id}" onchange="updateSubActions()"></td>
+                        <td class="p-4">
+                            <div class="font-bold text-gray-900">${item.first_name || ''} ${item.last_name || ''}</div>
+                            <div class="text-xs text-gray-500">${item.email || '-'}</div>
+                            <div class="text-xs text-gray-500">${item.phone || '-'}</div>
+                        </td>
+                        <td class="p-4"><span class="text-xs font-bold px-2 py-1 rounded-full ${partTypeColor}">${item.participant || '-'}</span></td>
+                        <td class="p-4 text-gray-600 whitespace-normal min-w-[150px]"><span class="line-clamp-2">${item.institution || '-'}</span></td>
+                        <td class="p-4 text-gray-600 whitespace-normal min-w-[200px]"><span class="text-xs bg-lab-50 text-lab-700 px-2 py-1 rounded line-clamp-2">${item.sub_topic || '-'}</span></td>
+                        <td class="p-4 text-gray-500 text-xs">${item.date || '-'}</td>
+                        <td class="p-4 text-center whitespace-nowrap">${paymentLink} ${abstractLink}</td>
+                    </tr>
+                `;
+            });
+            // Reset check-all main checkbox
+            const checkAllBtn = document.querySelector('input[onclick="toggleAllSubChecks(this, \'reg\')"]');
+            if(checkAllBtn) checkAllBtn.checked = false;
+            updateSubActions();
+        }
+
+        function renderPubTable(data) {
+            const containerPub = document.getElementById('admin-submissions-pub');
+            containerPub.innerHTML = '';
+            if (data.length === 0) {
+                containerPub.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-gray-500 italic">Belum ada data publication.</td></tr>';
+                return;
+            }
+            data.forEach((item, index) => {
+                containerPub.innerHTML += `
+                    <tr class="hover:bg-gray-50 border-b border-gray-100">
+                        <td class="p-4"><input type="checkbox" class="sub-check sub-check-pub" value="${item.id}" onchange="updateSubActions()"></td>
+                        <td class="p-4 font-bold text-gray-900"><i class="fa-solid fa-user-circle text-gray-400 mr-2"></i>${item.name || '-'}</td>
+                        <td class="p-4 text-gray-600">${item.institution || '-'}</td>
+                        <td class="p-4 text-lab-700 font-medium whitespace-normal min-w-[250px] leading-snug"><span class="line-clamp-2">${item.title || '-'}</span></td>
+                        <td class="p-4"><span class="text-xs font-bold bg-blue-100 text-blue-800 px-2 py-1 rounded-full whitespace-nowrap">${item.output || '-'}</span></td>
+                        <td class="p-4 text-gray-500 text-xs">${item.date || '-'}</td>
+                    </tr>
+                `;
+            });
+            const checkAllBtn = document.querySelector('input[onclick="toggleAllSubChecks(this, \'pub\')"]');
+            if(checkAllBtn) checkAllBtn.checked = false;
+            updateSubActions();
+        }
+
+        function filterRegData() {
+            const q = document.getElementById('search-reg').value.toLowerCase();
+            filteredRegData = window.recentRegData.filter(i => 
+                (i.first_name + ' ' + i.last_name).toLowerCase().includes(q) || 
+                (i.email || '').toLowerCase().includes(q) || 
+                (i.institution || '').toLowerCase().includes(q)
+            );
+            document.getElementById('reg-total-count').textContent = filteredRegData.length;
+            regPage = 1;
+            updateRegTable();
+        }
+
+        function filterPubData() {
+            const q = document.getElementById('search-pub').value.toLowerCase();
+            filteredPubData = window.recentPubData.filter(i => 
+                (i.name || '').toLowerCase().includes(q) || 
+                (i.title || '').toLowerCase().includes(q) || 
+                (i.institution || '').toLowerCase().includes(q)
+            );
+            document.getElementById('pub-total-count').textContent = filteredPubData.length;
+            pubPage = 1;
+            updatePubTable();
+        }
+
+        function getRegExcelWorkbook() {
+            const rows = [ ["First Name", "Last Name", "Email", "Phone", "Institution", "Participant Type", "Nationality", "Country", "Presence", "Sub Topic", "Information Source", "Date", "Payment File URL", "Abstract File URL"] ];
+            window.recentRegData.forEach(item => {
+                let paymentUrl = item.payment_file ? window.location.origin + window.location.pathname.replace('index.html', '') + item.payment_file : '';
+                let abstractUrl = item.abstract_file ? window.location.origin + window.location.pathname.replace('index.html', '') + item.abstract_file : '';
+                rows.push([ item.first_name || '', item.last_name || '', item.email || '', item.phone || '', item.institution || '', item.participant || '', item.nationality || '', item.country || '', item.presence || '', item.sub_topic || '', item.information_source || '', item.date || '', paymentUrl, abstractUrl ]);
+            });
+            const worksheet = XLSX.utils.aoa_to_sheet(rows);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Registration_Data");
+            return workbook;
+        }
+
+        function getPubExcelWorkbook() {
+            const rows = [ ["Name", "Institution", "Title", "Output", "Date"] ];
+            window.recentPubData.forEach(item => {
+                rows.push([ item.name || '', item.institution || '', item.title || '', item.output || '', item.date || '' ]);
+            });
+            const worksheet = XLSX.utils.aoa_to_sheet(rows);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Publication_Data");
+            return workbook;
+        }
+
+        function exportRegToXLSX() {
+            if (!window.recentRegData || window.recentRegData.length === 0) {
+                openDialog({ title: 'Info', message: 'Belum ada data untuk diexport.', type: 'alert' });
+                return;
+            }
+            XLSX.writeFile(getRegExcelWorkbook(), "Registration_Data.xlsx");
+        }
+
+        function exportPubToXLSX() {
+            if (!window.recentPubData || window.recentPubData.length === 0) {
+                openDialog({ title: 'Info', message: 'Belum ada data untuk diexport.', type: 'alert' });
+                return;
+            }
+            XLSX.writeFile(getPubExcelWorkbook(), "Publication_Data.xlsx");
+        }
+
+        async function downloadAllAsZip() {
+            if((!window.recentRegData || window.recentRegData.length === 0) && (!window.recentPubData || window.recentPubData.length === 0)) {
+                await openDialog({ title: 'Info', message: 'Belum ada data.', type: 'alert' });
+                return;
+            }
+            
+            showToast("Generating ZIP, please wait...", 5000);
+            try {
+                const zip = new JSZip();
+
+                // Add Excels
+                if (window.recentRegData && window.recentRegData.length > 0) {
+                    const wb = getRegExcelWorkbook();
+                    const excelBuffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+                    zip.file("Registration_Data.xlsx", excelBuffer);
+                }
+                if (window.recentPubData && window.recentPubData.length > 0) {
+                    const wb = getPubExcelWorkbook();
+                    const excelBuffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+                    zip.file("Publication_Data.xlsx", excelBuffer);
+                }
+
+                // Add Files (Abstracts and Payments)
+                const filesFolder = zip.folder("Uploads");
+                let filePromises = [];
+
+                window.recentRegData.forEach(item => {
+                    const addFileToZip = async (filePath, folderName) => {
+                        if (!filePath) return;
+                        try {
+                            const response = await fetch(filePath);
+                            if (response.ok) {
+                                const blob = await response.blob();
+                                const filename = filePath.split('/').pop().split('?')[0]; // basic extract name
+                                // To avoid overwrite on duplicates
+                                const safeName = (item.first_name || 'Participant') + "_" + filename;
+                                filesFolder.file(folderName + "/" + safeName, blob);
+                            }
+                        } catch (e) {
+                            console.warn("Failed to fetch ", filePath, e);
+                        }
+                    };
+
+                    filePromises.push(addFileToZip(item.payment_file, "Payments"));
+                    filePromises.push(addFileToZip(item.abstract_file, "Abstracts"));
+                });
+
+                await Promise.all(filePromises);
+
+                const content = await zip.generateAsync({ type: "blob" });
+                saveAs(content, "MATESE_All_Data_Submissions.zip");
+                showToast("ZIP Downloaded!", 3000);
+            } catch (err) {
+                console.error("Error creating ZIP: ", err);
+                alert("Gagal membuat file ZIP.");
+            }
+        }
+
         // --- UTILS ---
         function showLoginModal() {
             document.getElementById('login-modal').classList.remove('hidden');
@@ -761,6 +1363,62 @@
         // Start App
         init();
         switchView('public');
+
+        // --- CUSTOM MODAL SYSTEM ---
+        function openDialog(options) {
+            return new Promise((resolve) => {
+                const modal = document.getElementById('dialog-modal');
+                const title = document.getElementById('dialog-title');
+                const message = document.getElementById('dialog-message');
+                const btnCancel = document.getElementById('dialog-btn-cancel');
+                const btnConfirm = document.getElementById('dialog-btn-confirm');
+                const iconContainer = document.getElementById('dialog-icon-container');
+                const icon = document.getElementById('dialog-icon');
+
+                title.textContent = options.title || 'Konfirmasi';
+                message.textContent = options.message || '';
+                
+                // Styling based on type
+                if (options.type === 'danger') {
+                    btnConfirm.className = 'px-4 py-2 text-sm font-semibold text-white rounded-lg transition-colors w-full bg-red-600 hover:bg-red-700';
+                    iconContainer.className = 'w-12 h-12 rounded-full flex items-center justify-center mb-4 mx-auto bg-red-100 text-red-600';
+                    icon.className = 'fa-solid fa-triangle-exclamation text-2xl';
+                } else if (options.type === 'alert') {
+                    btnConfirm.className = 'px-4 py-2 text-sm font-semibold text-white rounded-lg transition-colors w-full bg-blue-600 hover:bg-blue-700';
+                    iconContainer.className = 'w-12 h-12 rounded-full flex items-center justify-center mb-4 mx-auto bg-blue-100 text-blue-600';
+                    icon.className = 'fa-solid fa-circle-info text-2xl';
+                    btnCancel.classList.add('hidden');
+                } else { // warning default
+                    btnConfirm.className = 'px-4 py-2 text-sm font-semibold text-white rounded-lg transition-colors w-full bg-orange-500 hover:bg-orange-600';
+                    iconContainer.className = 'w-12 h-12 rounded-full flex items-center justify-center mb-4 mx-auto bg-orange-100 text-orange-500';
+                    icon.className = 'fa-solid fa-circle-exclamation text-2xl';
+                }
+
+                if (options.type !== 'alert') {
+                    btnCancel.classList.remove('hidden');
+                }
+
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.remove('opacity-0');
+                    modal.children[0].classList.remove('scale-95');
+                }, 10);
+
+                const closeModal = (result) => {
+                    modal.classList.add('opacity-0');
+                    modal.children[0].classList.add('scale-95');
+                    setTimeout(() => {
+                        modal.classList.add('hidden');
+                        resolve(result);
+                    }, 300);
+                    btnCancel.onclick = null;
+                    btnConfirm.onclick = null;
+                };
+
+                btnCancel.onclick = () => closeModal(false);
+                btnConfirm.onclick = () => closeModal(true);
+            });
+        }
     </script>
 </body>
 </html>
